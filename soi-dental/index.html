@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소이치과의원</title>
+<link rel="icon" href="images/mark.png">
+<meta name="claude:search" content="망원동 동네 치과 '소이치과의원'의 원페이지 홈페이지입니다. 원장·상담실·진료실 사진이 넘어가는 히어로, 한 줄 빠른 상담 신청, 원장 소개와 경력, 첫 방문 진료 과정 타임라인, 탭으로 보는 진료 과목, 치료 후기, 자주 묻는 질문, 진료 시간과 위치를 찍은 실제 지도를 담았습니다. 흰 바탕과 깊은 청록·산호색, 오른쪽 세로 퀵메뉴가 있는 병원 사이트입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;500&display=swap">
+<style>
+/* VOICE  신뢰감 있는 동네 병원. 경력은 담백하게, 말투는 친절하게
+   IDEA   대형 병원 사이트의 구조(세로 퀵바·한 줄 상담·타임라인·탭)를 동네 치과 규모로
+   PICTURE 원장·상담실·외관 사진 3장이 넘어가는 반쪽 히어로
+   COLOUR+TYPE 흰색·옅은 하늘 #eaf3f6 · 깊은 청록 #0e3b4f · 산호 #ff7a59 / Pretendard + 영문 Montserrat 200
+   LAYOUT 히어로 → 한 줄 상담 → 가운데 문장 → 원장 → 청록 띠 타임라인 → 진료 탭 → 후기 → FAQ → 남색 안내 띠 → 푸터 */
+:root{color-scheme:light;--deep:#0e3b4f;--navy:#0a2a39;--sky:#eaf3f6;--coral:#ff7a59;--ink:#16262e;--mute:#5d727c;--line:#dbe5e9;--qb:84px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.025em;text-wrap:balance}
+.en{font-family:Montserrat,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(88px,10vw,140px) 0}
+.lbl{display:block;font-size:15px;font-weight:600;color:var(--deep);margin-bottom:18px}
+.h2{font-size:clamp(28px,3.2vw,42px);font-weight:700;line-height:1.3}
+.p{color:var(--mute);font-size:17px;line-height:1.8}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* header */
+header{position:fixed;top:0;left:0;right:var(--qb);z-index:60;height:80px;background:#fff;transition:box-shadow .3s}
+header.on{box-shadow:0 1px 0 var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 40px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font-size:19px;color:var(--deep);letter-spacing:-.02em}
+.logo small{display:block;font:500 10px/1 Montserrat,sans-serif;letter-spacing:.22em;color:var(--mute);margin-top:3px}
+nav ul{display:flex;gap:44px;list-style:none;margin:0;padding:0;font-size:16px;font-weight:500}
+nav a{position:relative;padding:28px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:20px;height:2px;background:var(--coral);transform:scaleX(0);transition:transform .3s}
+nav a:hover::after{transform:none}
+.call{display:flex;align-items:center;gap:8px;height:38px;padding:0 18px;border:1px solid var(--deep);border-radius:999px;font-size:14px;font-weight:600;color:var(--deep);white-space:nowrap}
+.menu{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer}
+.menu i{display:block;width:22px;height:2px;margin:5px auto;background:var(--deep);transition:transform .25s,opacity .25s}
+
+/* quick bar */
+.qbar{position:fixed;top:0;right:0;bottom:0;width:var(--qb);z-index:70;background:var(--deep);display:flex;flex-direction:column;justify-content:center;color:#fff}
+.qbar a,.qbar button{display:grid;justify-items:center;gap:8px;padding:18px 0;font:500 12px/1.2 inherit;color:#cfe0e7;background:none;border:0;cursor:pointer;transition:color .2s}
+.qbar a:hover{color:#fff}
+.qbar svg{width:24px;height:24px}
+.qbar .top{position:absolute;left:0;right:0;bottom:0;height:var(--qb);background:var(--coral);color:#fff;align-content:center}
+
+/* hero */
+.hero{position:relative;height:min(100svh,880px);min-height:620px;margin-right:var(--qb);background:linear-gradient(115deg,#f4f9fb 0%,#e3eff3 100%);overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide .ph{position:absolute;top:0;right:0;bottom:0;width:58%;overflow:hidden}
+.slide .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s ease}
+.slide.on .ph img{transform:scale(1)}
+.slide .ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#eef6f8 0%,rgba(238,246,248,0) 34%)}
+.copy{position:absolute;left:max(5vw,40px);top:50%;transform:translateY(-44%);max-width:620px;z-index:2}
+.cred{font-size:clamp(20px,2.1vw,30px);font-weight:300;color:#2a3d46;line-height:1.4;opacity:0;transform:translateY(16px);transition:.8s .3s}
+.copy h1{margin-top:12px;font-size:clamp(32px,3.6vw,50px);font-weight:700;color:var(--deep);line-height:1.28;opacity:0;transform:translateY(16px);transition:.8s .5s}
+.sub{margin-top:28px;font-size:16px;color:var(--mute);opacity:0;transition:.8s .7s}
+.slide.on .cred,.slide.on h1,.slide.on .sub{opacity:1;transform:none}
+.bar{position:absolute;left:max(5vw,40px);bottom:64px;z-index:3;display:flex;align-items:center;gap:16px;font:500 13px/1 Montserrat,sans-serif;color:var(--deep)}
+.bar i{position:relative;width:140px;height:2px;background:rgba(14,59,79,.15)}
+.bar i b{position:absolute;inset:0 auto 0 0;width:0;background:var(--deep)}
+.bar button{width:32px;height:32px;border:1px solid rgba(14,59,79,.3);border-radius:50%;background:none;color:var(--deep);cursor:pointer;font-size:11px}
+.scroll{position:absolute;left:50%;bottom:28px;z-index:3;transform:translateX(-50%);font:500 11px/1 Montserrat,sans-serif;letter-spacing:.2em;color:var(--deep);display:grid;justify-items:center;gap:8px}
+.scroll i{width:1px;height:34px;background:linear-gradient(var(--deep) 50%,transparent 50%);background-size:1px 68px;animation:drip 1.8s linear infinite}
+@keyframes drip{from{background-position:0 -34px}to{background-position:0 34px}}
+
+/* quick consult */
+.qc{margin-right:var(--qb);border-bottom:1px solid var(--line)}
+.qc form{display:grid;grid-template-columns:auto 1fr 1fr 1fr auto;gap:28px;align-items:end;padding:40px 0 22px}
+.qc h2{font-size:22px;font-weight:700;color:var(--deep);padding-bottom:8px;white-space:nowrap}
+.qc label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}
+.qc input,.qc select{font:inherit;font-size:16px;height:44px;border:0;border-bottom:1px solid #b9c9cf;background:none;color:var(--ink);padding:0 2px;border-radius:0}
+.qc input:focus,.qc select:focus{outline:0;border-bottom-color:var(--deep)}
+.qc .btn{height:48px;padding:0 40px;border:0;border-radius:999px;background:var(--coral);color:#fff;font:600 16px/1 inherit;cursor:pointer}
+.qc .btn:disabled{background:#b9c9cf}
+.agree{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding-bottom:26px;font-size:13px;color:var(--mute)}
+.agree input{width:16px;height:16px;accent-color:var(--deep)}
+.done{display:none;padding-bottom:26px;text-align:right;color:var(--deep);font-weight:600}
+
+/* statement */
+.st{text-align:center}
+.st .h2{font-size:clamp(30px,3.6vw,48px);line-height:1.35}
+.st .h2 em{font-style:normal;color:var(--coral)}
+.st .p{max-width:760px;margin:32px auto 0}
+p,li,dd,q{text-wrap:pretty}
+@media(max-width:800px){br.pc{display:none}}
+.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 56px;margin:56px 0 0;padding:40px 0 0;border-top:1px solid var(--line);list-style:none}
+.facts li{text-align:left}
+.facts b{display:block;font-size:18px;color:var(--deep)}
+.facts span{font-size:14px;color:var(--mute)}
+
+/* doctor */
+.doc{position:relative;background:var(--sky);overflow-x:clip}
+.ghost{position:absolute;left:0;right:0;top:clamp(40px,6vw,90px);text-align:center;font:200 clamp(56px,11vw,168px)/1 Montserrat,sans-serif;color:rgba(255,255,255,.75);letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
+.dg{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:end;padding-top:clamp(70px,9vw,140px)}
+.dphoto{aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+.dphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.dtext{padding-bottom:8px}
+.dname{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:36px;padding-bottom:22px;border-bottom:1px solid #c7d8de}
+.dname b{font-size:26px;color:var(--deep);white-space:nowrap}
+.dname span{font-size:15px;color:var(--mute)}
+.cv{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:26px}
+.cv h3{font-size:14px;font-weight:700;color:var(--coral);margin-bottom:12px}
+.cv ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px}
+
+/* process band */
+.proc{background:var(--deep);color:#fff}
+.pg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,90px)}
+.pg .lbl{color:#ffb4a0}
+.big{font:300 clamp(48px,6vw,84px)/1.02 Montserrat,sans-serif;color:rgba(255,255,255,.32);letter-spacing:-.02em}
+.pg .p{color:#bcd2da;margin-top:28px;max-width:26em}
+.sticky{position:sticky;top:130px}
+.tl{position:relative;list-style:none;margin:0;padding:0 0 0 44px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:rgba(255,255,255,.3)}
+.tl li{position:relative;padding-bottom:56px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-44px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--deep);border:2px solid #fff}
+.tl small{font:500 13px/1 Montserrat,sans-serif;letter-spacing:.12em;color:#ffb4a0}
+.tl h3{font-size:22px;margin-top:10px}
+.tl p{color:#bcd2da;margin-top:8px}
+.tl img{margin-top:22px;width:100%;max-width:460px;aspect-ratio:16/10;object-fit:cover}
+
+/* care tabs */
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-top:48px;overflow-x:auto}
+.tabs button{flex:1;min-width:140px;height:64px;border:0;background:none;font:600 17px/1 inherit;color:#9aaab1;cursor:pointer;position:relative;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--deep)}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--deep);transform:scaleX(0);transition:transform .35s}
+.tabs button[aria-selected=true]::after{transform:none}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,90px);align-items:center;padding-top:56px}
+.panel h3{font-size:clamp(26px,2.6vw,34px);color:var(--deep)}
+.panel .p{margin-top:18px}
+.for{margin-top:32px;padding:24px 28px;background:var(--sky);border-radius:4px}
+.for b{font-size:14px;color:var(--deep)}
+.for ul{margin:10px 0 0;padding-left:18px;display:grid;gap:4px;color:var(--ink);font-size:15px}
+.cimg{margin:0;aspect-ratio:1;max-width:460px;width:100%;margin-left:auto;overflow:hidden;border-radius:4px;background:var(--sky)}
+.cimg img{width:100%;height:100%;object-fit:cover;animation:fadein .6s ease}
+@keyframes fadein{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.tabs button:focus-visible{outline-offset:-3px}
+
+/* reviews */
+.rvw{background:#f7fafb;overflow:hidden}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.rhead .en{font-size:14px;letter-spacing:.2em;color:var(--mute)}
+.marq{margin-top:52px;overflow:hidden}
+.track{display:flex;gap:24px;width:max-content;animation:flow 70s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+@keyframes flow{to{transform:translateX(calc(-50% - 12px))}}
+.rc{flex:none;width:360px;padding:34px 32px;background:#fff;border-top:3px solid var(--deep)}
+.rc q{display:block;quotes:none;font-size:16px;line-height:1.75;min-height:5.25em}
+.rc span{display:block;margin-top:22px;font-size:14px;color:var(--mute)}
+.rc span b{color:var(--deep);margin-right:8px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,6vw,96px)}
+.qa{border-top:2px solid var(--deep)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;display:flex;gap:18px;align-items:center;padding:26px 4px;font-weight:600;font-size:17px;cursor:pointer}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .en{flex:none;font-size:15px;color:var(--coral)}
+.qa summary i{margin-left:auto;flex:none;width:14px;height:14px;position:relative}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--deep)}
+.qa summary i::after{transform:rotate(90deg);transition:opacity .3s}
+.qa details[open] summary i::after{opacity:0}
+.qa p{padding:0 40px 26px 38px;color:var(--mute)}
+
+/* info band */
+.info{background:var(--navy);color:#fff}
+.info .en.t{display:block;text-align:center;font-size:13px;letter-spacing:.42em;color:#8fb0bd}
+.info .big2{text-align:center;font:200 clamp(44px,7vw,100px)/1.1 Montserrat,sans-serif;margin-top:18px;letter-spacing:-.01em}
+.ig{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);margin-top:80px;padding-top:48px;border-top:1px solid rgba(255,255,255,.15)}
+.ig h3{font-size:15px;color:#ffb4a0;margin-bottom:18px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#d5e3e8}
+.hours td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff}
+.ig dl{margin:0;display:grid;gap:14px;font-size:15px;color:#d5e3e8}
+.ig dt{font-size:13px;color:#8fb0bd}
+.ig dd{margin:2px 0 0}
+.tel{font:300 34px/1.2 Montserrat,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.map{position:relative;margin:0;aspect-ratio:16/11;background:#123848;overflow:hidden}
+.map img{width:100%;height:100%;object-fit:cover;filter:grayscale(.9) contrast(1.05) brightness(1.02)}
+.pin{position:absolute;width:0;height:0}
+.pin::before{content:"";position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--coral);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pin::after{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:rgba(255,122,89,.28);animation:ping 2.2s ease-out infinite}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
+.pin b{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap;padding:6px 12px;border-radius:4px;background:var(--deep);color:#fff;font-size:13px}
+.map figcaption{position:absolute;right:6px;bottom:4px;font-size:10px;color:#555;background:rgba(255,255,255,.8);padding:1px 5px}
+
+footer{background:#061e29;color:#7f9ba6;font-size:13px;padding:40px 0 calc(40px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer b{color:#fff;font-size:15px}
+.main,footer{margin-right:var(--qb)}
+
+/* motion */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.cred,.copy h1,.sub{opacity:1;transform:none;transition:none}.slide,.slide .ph img{transition:none}.track,.scroll i,.cimg img,.pin::after{animation:none}.marq{overflow-x:auto}}
+
+@media(max-width:1100px){
+  :root{--qb:0px}
+  .qbar{top:auto;left:0;height:64px;width:auto;flex-direction:row;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+  .qbar a,.qbar button{padding:10px 0;flex:1;gap:4px;font-size:11px}
+  .qbar svg{width:20px;height:20px}
+  .qbar .top{position:static;height:auto}
+  footer{padding-bottom:104px}
+  header{height:68px}
+  .hd{padding:0 20px}
+  nav{position:fixed;inset:68px 0 auto;background:#fff;padding:8px 24px 24px;border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0}
+  nav a{display:block;padding:14px 0}
+  nav a::after{display:none}
+  .call{display:none}
+  .menu{display:block}
+  .menu.x i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu.x i:nth-child(2){opacity:0}
+  .menu.x i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .qc form{grid-template-columns:1fr 1fr;gap:18px}
+  .qc h2{grid-column:1/-1}
+  .qc .btn{grid-column:1/-1}
+}
+@media(max-width:800px){
+  .hero{height:auto;min-height:0;padding-top:68px}
+  .slide{position:relative;display:none}
+  .slide.on{display:block}
+  .slide .ph{position:relative;width:100%;height:62vw;min-height:240px}
+  .slide .ph::before{background:linear-gradient(0deg,#eef6f8 0%,rgba(238,246,248,0) 30%)}
+  .copy{position:relative;left:auto;top:auto;transform:none;padding:8px 20px 96px}
+  .bar{left:20px;bottom:36px}
+  .scroll{display:none}
+  .dg,.pg,.panel,.faq,.ig{grid-template-columns:minmax(0,1fr)}
+  .doc{background:var(--sky)}
+  .sticky{position:static}
+  .cimg{order:-1;margin:0;max-width:none;aspect-ratio:4/3}
+  .agree,.done{justify-content:flex-start;text-align:left}
+}
+@media(max-width:560px){
+  .qc form{grid-template-columns:minmax(0,1fr)}
+  .qc h2{white-space:normal}
+  .cv{grid-template-columns:minmax(0,1fr)}
+  .rc{width:290px}
+  .tabs button{font-size:15px;min-width:120px}
+  .facts{justify-content:flex-start}
+  .cred{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="hd">
+    <a class="logo" href="#top" aria-label="소이치과의원 처음으로">
+      <img src="images/mark.png" width="38" height="38" alt="">
+      <span><b>소이치과의원</b><small>SOI DENTAL CLINIC</small></span>
+    </a>
+    <nav id="nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="#doctor">의료진</a></li>
+        <li><a href="#process">진료 과정</a></li>
+        <li><a href="#care">진료 과목</a></li>
+        <li><a href="#review">치료 후기</a></li>
+        <li><a href="#visit">오시는 길</a></li>
+      </ul>
+    </nav>
+    <span class="call en">02-014-2875</span>
+    <button class="menu" id="menu" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<aside class="qbar" aria-label="빠른 메뉴">
+  <a href="#consult"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>상담 신청</a>
+  <a href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>진료 시간</a>
+  <a href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>오시는 길</a>
+  <a href="#review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4Z"/></svg>치료 후기</a>
+  <button class="top" id="toTop" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg>TOP</button>
+</aside>
+
+<main id="top">
+<section class="hero" aria-roledescription="슬라이드" aria-label="소이치과의원 소개">
+  <div class="slide on">
+    <div class="ph"><img src="images/hero-doctor.jpg" alt="소이치과의원 진료실에서 진료 의자 옆에 선 김도윤 대표원장" style="object-position:60% 50%"></div>
+    <div class="copy">
+      <p class="cred">통합치의학과 전문의 · 대학병원 임상강사 출신</p>
+      <h1>처음 진료한 원장이<br>끝까지 책임집니다</h1>
+      <p class="sub">충치 · 임플란트 · 투명교정 · 잇몸 치료</p>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="ph"><img src="images/interior-consult.jpg" alt="엑스레이 화면이 켜진 소이치과의원 상담실" loading="lazy"></div>
+    <div class="copy">
+      <p class="cred">검사 화면을 함께 보는 상담실</p>
+      <h1>설명을 다 듣고 나서<br>치료를 결정하세요</h1>
+      <p class="sub">치료 범위와 비용은 시작 전에 모두 안내합니다</p>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="ph"><img src="images/hero-room2.jpg" alt="창가를 따라 칸막이로 나뉜 진료 의자가 놓인 소이치과의원 진료실" loading="lazy" style="object-position:48% 50%"></div>
+    <div class="copy">
+      <p class="cred">망원역 2번 출구에서 걸어서 3분</p>
+      <h1>퇴근길에도 들르도록<br>화·목은 밤 9시까지</h1>
+      <p class="sub">토요일 오후 2시까지 진료 · 건물 지하 주차 2시간</p>
+    </div>
+  </div>
+  <div class="bar"><span id="cur">01</span><i><b id="prog"></b></i><span>03</span><button id="pause" aria-label="자동 넘김 멈춤">II</button></div>
+  <div class="scroll" aria-hidden="true">SCROLL<i></i></div>
+</section>
+
+<section class="qc" id="consult">
+  <div class="wrap">
+    <form id="fm">
+      <h2>상담, 간편하고 빠르게.</h2>
+      <label>이름<input id="f-name" required autocomplete="name"></label>
+      <label>연락처<input id="f-tel" type="tel" inputmode="tel" required placeholder="숫자만 입력"></label>
+      <label>상담 진료<select id="f-type"><option>충치 · 신경 치료</option><option>임플란트</option><option>투명교정</option><option>잇몸 · 스케일링</option><option>기타 상담</option></select></label>
+      <button class="btn" type="submit">신청</button>
+    </form>
+    <label class="agree" id="agree"><input type="checkbox" id="f-ok" form="fm" required>개인정보 수집·이용에 동의합니다</label>
+    <p class="done" id="done" role="status">신청이 접수되었습니다. 진료 시간 안에 전화드리겠습니다.</p>
+  </div>
+</section>
+
+<div class="main">
+<section class="band st">
+  <div class="wrap">
+    <span class="lbl rv">망원동 동네 치과, 소이치과의원</span>
+    <h2 class="h2 rv d1">설명이 먼저인 치과,<br><em>치료는 그다음입니다</em></h2>
+    <p class="p rv d2">치과가 두려운 건 대부분 무슨 치료를 받는지 모르기 때문입니다. <br class="pc">소이치과는 검사 화면을 함께 보며 꼭 필요한 치료와 <br class="pc">지켜봐도 되는 치료를 나눠 말씀드립니다. <br class="pc">비용도 치료를 시작하기 전에 모두 알려 드립니다.</p>
+    <ul class="facts rv d3">
+      <li><b>1인 원장 책임 진료</b><span>상담부터 사후 관리까지</span></li>
+      <li><b>화·목 야간 진료</b><span>저녁 9시까지</span></li>
+      <li><b>항목별 비용 안내</b><span>안내한 금액 그대로</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band doc" id="doctor">
+  <p class="ghost" aria-hidden="true">Dr. Kim Doyun</p>
+  <div class="wrap dg">
+    <figure class="dphoto rv" style="margin:0"><img src="images/doctor.jpg" alt="소이치과의원 김도윤 대표원장" loading="lazy"></figure>
+    <div class="dtext">
+      <span class="lbl rv">대표원장 인사</span>
+      <h2 class="h2 rv d1">한 분 한 분,<br>제 가족을 보듯 진료합니다</h2>
+      <p class="p rv d2" style="margin-top:22px">작은 충치 하나도 가볍게 넘기지 않겠습니다. <br class="pc">검사부터 치료 후 관리까지 제가 직접 맡아, <br class="pc">오래 건강하게 쓰실 수 있도록 정성을 다하겠습니다.</p>
+      <div class="dname rv d2"><b>김도윤 대표원장</b><span>치과의사 · 통합치의학과 전문의</span></div>
+      <div class="cv rv d3">
+        <div><h3>학력 · 경력</h3><ul><li>치의학 석사</li><li>보건복지부 인증 통합치의학과 전문의</li><li>전) 대학병원 치과 임상강사</li><li>전) 강남 치과 진료원장 8년</li><li>현) 소이치과의원 대표원장</li></ul></div>
+        <div><h3>학회 · 연수</h3><ul><li>대한치과보존학회 정회원</li><li>대한구강악안면임플란트학회 정회원</li><li>투명교정 인정의 과정 수료</li><li>디지털 임플란트 연수회 수료</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band proc" id="process">
+  <div class="wrap pg">
+    <div><div class="sticky">
+      <span class="lbl rv">처음 오시는 날</span>
+      <p class="big rv d1">First<br>Visit</p>
+      <p class="p rv d2">진료는 네 단계로 진행됩니다. <br class="pc">결과를 충분히 듣고 동의하신 치료만 시작합니다.</p>
+    </div></div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<section class="band" id="care">
+  <div class="wrap">
+    <span class="lbl rv">진료 과목</span>
+    <h2 class="h2 rv d1">자연 치아를 지키는 진료부터<br>잃은 치아를 되찾는 진료까지</h2>
+    <div class="tabs rv d2" role="tablist" id="tabs"></div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="band rvw" id="review">
+  <div class="wrap rhead">
+    <div><span class="lbl rv">치료 후기</span><h2 class="h2 rv d1">먼저 다녀가신 분들의 이야기</h2></div>
+    <span class="en rv d2">PATIENT STORIES</span>
+  </div>
+  <div class="marq rv d2"><div class="track" id="track"></div></div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div><span class="lbl rv">자주 묻는 질문</span><h2 class="h2 rv d1">진료 전에<br>많이 물어보십니다</h2></div>
+    <div class="qa rv d2" id="qa"></div>
+  </div>
+</section>
+
+<section class="band info" id="visit">
+  <div class="wrap">
+    <span class="en t rv">SOI DENTAL CLINIC</span>
+    <p class="big2 rv d1">Mangwon, Seoul</p>
+    <div class="ig">
+      <div class="rv d1">
+        <h3>진료 시간</h3>
+        <table class="hours">
+          <tr><td>월 · 수 · 금</td><td>09:30 – 18:30</td></tr>
+          <tr><td>화 · 목 (야간)</td><td>09:30 – 21:00</td></tr>
+          <tr><td>토요일</td><td>09:30 – 14:00</td></tr>
+          <tr><td>점심시간</td><td>13:00 – 14:00</td></tr>
+          <tr><td>일요일 · 공휴일</td><td>휴진</td></tr>
+        </table>
+      </div>
+      <div class="rv d2">
+        <h3>전화 · 오시는 길</h3>
+        <p class="tel">02-014-2875</p>
+        <dl style="margin-top:22px">
+          <div><dt>주소</dt><dd>서울특별시 마포구 소이숲길 24, 소이빌딩 1층</dd></div>
+          <div><dt>지하철</dt><dd>망원역 2번 출구 직진 후 첫 골목 오른쪽 (도보 3분)</dd></div>
+          <div><dt>주차</dt><dd>건물 지하 주차장 2시간 무료</dd></div>
+        </dl>
+      </div>
+      <figure class="map rv d3">
+        <img src="images/map.jpg" alt="망원역 근처 지도. 망원역 서쪽 골목에 소이치과의원 위치 표시" loading="lazy">
+        <span class="pin" style="left:42.73%;top:51.11%"><b>소이치과의원</b></span>
+        <figcaption>© OpenStreetMap contributors</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>소이치과의원</b><br>대표원장 김도윤 · 사업자등록번호 214-08-91703 · 서울특별시 마포구 소이숲길 24 · 02-014-2875</div>
+    <div>개인정보처리방침 · 비급여 진료비 안내<br>© SOI DENTAL CLINIC. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // hero slider
+  const slides = [...document.querySelectorAll('.slide')], cur = document.getElementById('cur'), prog = document.getElementById('prog'), pauseBtn = document.getElementById('pause');
+  let idx = 0, t0 = performance.now(), paused = reduce, held = 0;
+  const DUR = 6500;
+  const show = i => {slides[idx].classList.remove('on');idx=(i+slides.length)%slides.length;slides[idx].classList.add('on');cur.textContent=String(idx+1).padStart(2,'0');t0=performance.now()};
+  const tick = now => {if(!paused){const r=Math.min((now-t0)/DUR,1);prog.style.width=(r*100)+'%';if(r>=1)show(idx+1)}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  if(reduce)pauseBtn.textContent='▶';
+  pauseBtn.addEventListener('click',()=>{
+    if(paused){t0=performance.now()-held}else{held=performance.now()-t0}
+    paused=!paused;pauseBtn.textContent=paused?'▶':'II';pauseBtn.setAttribute('aria-label',paused?'자동 넘김 재생':'자동 넘김 멈춤');
+  });
+
+  // timeline
+  const steps = [
+    ['STEP 01','접수 · 문진','불편한 곳, 복용 중인 약, 예전 치과에서 힘들었던 점을 먼저 여쭙니다.',''],
+    ['STEP 02','정밀 검사','파노라마 엑스레이와 구강 사진을 찍고, 원장이 직접 입안을 살핍니다.',''],
+    ['STEP 03','결과 설명','검사 화면을 함께 보며 치료할 곳과 순서, 예상 비용을 안내합니다.','images/interior-consult.jpg'],
+    ['STEP 04','치료 · 사후 관리','동의하신 치료만 진행하고, 치료 후 주의사항은 문자로 한 번 더 보내 드립니다.','']
+  ];
+  document.getElementById('tl').innerHTML = steps.map((s,i)=>`<li class="rv d${i%3}"><small>${s[0]}</small><h3>${s[1]}</h3><p>${s[2]}</p>${s[3]?`<img src="${s[3]}" alt="검사 결과를 함께 보는 상담실" loading="lazy">`:''}</li>`).join('');
+
+  // care tabs
+  const care = [
+    ['cavity','충치 · 신경 치료','시린 이와 충치, 먼저 범위부터 봅니다','충치가 어디까지 진행됐는지 사진으로 먼저 확인합니다. <br class="pc">가능한 한 자연 치아를 살리는 방향으로 치료하고, <br class="pc">신경 치료가 필요할 때도 이유를 충분히 설명드립니다.',['찬물이나 단 음식에 이가 시릴 때','씹을 때 통증이 느껴질 때','예전에 때운 곳이 깨지거나 빠졌을 때'],'가지런히 놓인 치과 기구를 장갑 낀 손이 집는 모습'],
+    ['implant','임플란트','수술 전에 계획과 비용을 모두 보여 드립니다','3D CT로 잇몸뼈 상태를 확인한 뒤 수술 계획을 세웁니다. <br class="pc">일정과 보철 종류, 항목별 비용은 첫 상담에서 모두 안내하며 <br class="pc">안내한 금액 외에 추가 비용은 받지 않습니다.',['치아를 잃은 지 오래되었을 때','틀니가 헐겁거나 불편할 때','뼈 이식이 필요한지 궁금할 때'],'임플란트 나사가 보이는 턱 모형과 태블릿'],
+    ['aligner','투명교정','교정 후 모습을 미리 보고 시작합니다','눈에 잘 띄지 않는 투명 장치로, 생활하면서 교정합니다. <br class="pc">시작 전 디지털 시뮬레이션으로 <br class="pc">교정 후 모습과 예상 기간을 먼저 보여 드립니다.',['앞니가 고르지 않아 신경 쓰일 때','직장 생활 중 교정 장치가 부담될 때','예전에 교정한 치아가 다시 틀어졌을 때'],'장갑 낀 손 위에 놓인 투명 교정 장치'],
+    ['gum','잇몸 · 스케일링','잇몸 건강이 모든 치료의 시작입니다','잇몸이 붓거나 피가 나면 <br class="pc">스케일링과 잇몸 치료부터 시작합니다. <br class="pc">치료 후에는 6개월마다 검진 날짜를 문자로 알려 드립니다.',['양치할 때 피가 날 때','잇몸이 내려앉은 느낌이 들 때','입 냄새가 계속 신경 쓰일 때'],'밝은 진료실에서 스케일링을 받는 환자']
+  ];
+  const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+  tabs.innerHTML = care.map((c,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${c[1]}</button>`).join('');
+  const setTab = i => {
+    tabs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+    const c = care[i];
+    panel.setAttribute('aria-labelledby','tab'+i);
+    panel.innerHTML = `<div><h3>${c[2]}</h3><p class="p">${c[3]}</p><div class="for"><b>이럴 때 상담받아 보세요</b><ul>${c[4].map(x=>`<li>${x}</li>`).join('')}</ul></div></div><figure class="cimg"><img src="images/care-${c[0]}.jpg" alt="${c[5]}"></figure>`;
+  };
+  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab([...tabs.children].indexOf(b))});
+  tabs.addEventListener('keydown',e=>{const n=[...tabs.children],i=n.findIndex(b=>b.tabIndex===0);let j=i;if(e.key==='ArrowRight')j=(i+1)%n.length;else if(e.key==='ArrowLeft')j=(i-1+n.length)%n.length;else return;e.preventDefault();setTab(j);n[j].focus()});
+  setTab(0);
+
+  // reviews
+  const rv = [
+    ['김○○','충치 치료','치료 전에 사진을 보면서 어디가 왜 아픈지 설명해 주셨어요. 처음으로 치과가 덜 무서웠습니다.'],
+    ['이○○','임플란트','항목별 비용표를 미리 받아서 안심하고 시작했어요. 끝까지 안내받은 금액 그대로였습니다.'],
+    ['박○○','스케일링','화요일 야간 진료 덕분에 퇴근하고 들러요. 손을 들면 바로 멈춰 주셔서 편했습니다.'],
+    ['최○○','투명교정','시뮬레이션을 보고 결정했어요. 갈 때마다 진행 상황을 화면으로 보여 주십니다.'],
+    ['윤○○','신경 치료','다른 곳에서는 발치하자고 했는데, 여기서 살릴 수 있다고 하셔서 신경 치료로 끝냈어요.'],
+    ['정○○','어린이 진료','겁 많은 아이에게 천천히 설명해 주셔서, 울지 않고 끝까지 치료받았어요.']
+  ];
+  const card = r=>`<article class="rc"><q>${r[2]}</q><span><b>${r[0]} 님</b>${r[1]}</span></article>`;
+  document.getElementById('track').innerHTML = rv.map(card).join('') + rv.map(card).join('').replaceAll('<article class="rc">','<article class="rc" aria-hidden="true">');
+
+  // faq
+  const qa = [
+    ['첫 방문에 바로 치료도 받을 수 있나요?','간단한 충치 치료나 스케일링은 당일에도 가능합니다. 임플란트와 교정은 검사와 설명을 먼저 하고, 충분히 생각하신 뒤 일정을 잡습니다.'],
+    ['치과 치료가 많이 무서운데 괜찮을까요?','접수할 때 말씀해 주시면 더 천천히 진행합니다. 마취 전에는 표면 마취를 먼저 하고, 치료 중 손을 드시면 언제든 멈춥니다.'],
+    ['임플란트 비용은 어떻게 정해지나요?','뼈 이식 여부와 보철 종류에 따라 달라집니다. 3D CT 촬영 후 항목별 비용표를 드리며, 안내한 금액 외에 추가 비용은 없습니다.'],
+    ['아이도 함께 진료받을 수 있나요?','만 6세 이상 어린이는 충치 치료와 불소 도포가 가능합니다. 보호자와 함께 진료실에 들어오실 수 있습니다.']
+  ];
+  const qaBox = document.getElementById('qa');
+  qaBox.innerHTML = qa.map((q,i)=>`<details><summary><span class="en">Q${i+1}</span>${q[0]}<i aria-hidden="true"></i></summary><p>${q[1]}</p></details>`).join('');
+  const ds = qaBox.querySelectorAll('details');
+  ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ds.forEach(o=>{if(o!==d)o.open=false})}));
+
+  // reveal
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // header + top + menu
+  const hd = document.getElementById('hd');
+  const onScroll = ()=>hd.classList.toggle('on',scrollY>10);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+  const mb = document.getElementById('menu'), nav = document.getElementById('nav');
+  mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.classList.toggle('x',o);mb.setAttribute('aria-expanded',o)});
+  nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.classList.remove('x');mb.setAttribute('aria-expanded','false')}});
+
+  // quick consult (no server)
+  const fm = document.getElementById('fm');
+  fm.addEventListener('submit',e=>{e.preventDefault();document.getElementById('agree').style.display='none';document.getElementById('done').style.display='block';fm.querySelector('button').disabled=true});
+}
+</script>
+</body>
+</html>

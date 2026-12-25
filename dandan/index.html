@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>단단 DANDAN — 하루 한 팩, 단단하게</title>
+<meta name="description" content="단백질 24g, 당류 1g. 흔들지 않아도 부드러운 마시는 단백질 쉐이크 단단.">
+<meta property="og:title" content="단단 DANDAN — 하루 한 팩, 단단하게">
+<meta property="og:description" content="단백질 24g, 당류 1g. 여섯 가지 맛의 마시는 단백질 쉐이크.">
+<meta property="og:image" content="images/hero-main.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="단단 DANDAN">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="keywords" content="단백질 쉐이크, 프로틴 음료, 단백질 음료, 저당 단백질, 락토프리 단백질">
+<meta name="theme-color" content="#FF4B26">
+<!-- 포트폴리오용 가상 브랜드: 검색엔진 수집·노출 차단 -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","name":"단단 DANDAN","logo":"brand/logo/dandan-symbol.svg","slogan":"하루 한 팩, 단단하게"},
+ {"@type":"WebSite","name":"단단 DANDAN","inLanguage":"ko"},
+ {"@type":"OfferCatalog","name":"12월 기획전 — 단단한 겨울 루틴","itemListElement":[
+  {"@type":"Offer","itemOffered":{"@type":"Product","name":"단단 6종 맛보기 세트"},"price":"16900","priceCurrency":"KRW"},
+  {"@type":"Offer","itemOffered":{"@type":"Product","name":"단단 프로틴 쉐이크 꾸덕 초코 12팩"},"price":"29800","priceCurrency":"KRW"},
+  {"@type":"Offer","itemOffered":{"@type":"Product","name":"단단 프로틴 쉐이크 든든 바나나 12팩"},"price":"29800","priceCurrency":"KRW"},
+  {"@type":"Offer","itemOffered":{"@type":"Product","name":"단단 프로틴 쉐이크 새콤 딸기 12팩"},"price":"29800","priceCurrency":"KRW"},
+  {"@type":"Offer","itemOffered":{"@type":"Product","name":"단단 프로틴 쉐이크 고소 곡물 12팩"},"price":"29800","priceCurrency":"KRW"},
+  {"@type":"Offer","itemOffered":{"@type":"Product","name":"단단 프로틴 쉐이크 바삭 쿠키 12팩"},"price":"29800","priceCurrency":"KRW"},
+  {"@type":"Offer","itemOffered":{"@type":"Product","name":"단단 프로틴 쉐이크 쌉쌀 말차 12팩"},"price":"29800","priceCurrency":"KRW"}]}
+]}
+</script>
+<link rel="icon" href="brand/logo/dandan-symbol.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ── 메인 전용 ── */
+.sec-h{font-size:clamp(34px,5vw,64px);font-weight:800;line-height:1.12;letter-spacing:-.04em}
+.sec-p{font-size:18px;line-height:1.7;margin-top:20px;opacity:.78}
+
+/* 히어로 */
+.hero{position:relative;width:100%;aspect-ratio:3/2;max-height:calc(100svh - 108px);min-height:560px;display:flex;align-items:flex-end;overflow:hidden;background:#FCF1E1}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:contain;object-position:right bottom}
+.hero-bg .m{display:none}
+.hero .wrap{position:relative;width:100%;padding-top:72px;padding-bottom:64px}
+.hero-h{font-size:clamp(54px,8.4vw,128px);font-weight:900;line-height:.98;letter-spacing:-.055em}
+.hero-h .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero-h .ln span{display:inline-block;transform:translateY(105%);animation:drop .9s var(--ease) forwards}
+.hero-h .ln:nth-child(2) span{animation-delay:.12s}
+.hero-h em{font-style:normal;color:var(--red)}
+@keyframes drop{to{transform:none}}
+.hero-p{margin-top:28px;font-size:19px;line-height:1.65;max-width:440px;opacity:0;animation:fade .8s .45s var(--ease) forwards}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;opacity:0;animation:fade .8s .6s var(--ease) forwards}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.facts{display:flex;gap:48px;margin-top:64px;opacity:0;animation:fade .8s .75s var(--ease) forwards}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-size:40px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.facts b small{font-size:20px;font-weight:800;margin-left:2px}
+.facts div>span{font-size:14px;margin-top:8px;opacity:.7}
+@media (max-width:768px){
+  .hero{min-height:auto;max-height:none;aspect-ratio:auto;align-items:stretch}
+  .hero-bg{position:relative;inset:auto;order:2}
+  .hero-bg .d{display:none}.hero-bg .m{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center bottom}
+  .hero{flex-direction:column}
+  .hero .wrap{padding-top:40px;padding-bottom:8px}
+  .hero-p{font-size:16px;margin-top:20px}
+  .hero-cta{margin-top:28px;flex-direction:column;gap:8px}.hero-cta .btn{width:100%;height:52px;font-size:15px}
+  .facts{gap:0;justify-content:space-between;margin-top:36px}
+  .facts b{font-size:28px}.facts b small{font-size:15px}
+  .facts div>span{font-size:12px}
+}
+
+/* 맛 고르기 */
+.flv{background:var(--fc,#5A3325);color:var(--fo,#FFF4E4);transition:background .6s var(--ease),color .6s var(--ease);padding:120px 0 128px;overflow:hidden}
+.flv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px}
+.flv-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.flv-tab{display:flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 8px;border-radius:24px;font-size:14px;font-weight:700;
+  box-shadow:inset 0 0 0 2px currentColor;opacity:.62;transition:opacity .25s,background .25s}
+.flv-tab i{width:32px;height:32px;border-radius:16px;background:var(--c);box-shadow:0 0 0 2px rgba(255,244,228,.9)}
+.flv-tab[aria-selected="true"],.flv-tab:hover{opacity:1}
+.flv-tab[aria-selected="true"]{background:rgba(255,244,228,.16)}
+.flv-body{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+.flv-img{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:var(--cream)}
+.flv-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .7s var(--ease)}
+.flv-img img.out{opacity:0;transform:scale(.96)}
+.flv-en{font-size:clamp(64px,9vw,136px);font-weight:900;letter-spacing:-.06em;line-height:.9}
+.flv-name{font-size:28px;font-weight:800;margin-top:22px;letter-spacing:-.03em}
+.flv-taste{font-size:19px;line-height:1.65;margin-top:12px;opacity:.85}
+.flv-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 40px;margin-top:40px;padding-top:28px;border-top:2px solid currentColor}
+.flv-meta b{display:block;font-size:30px;font-weight:900;letter-spacing:-.03em}
+.flv-meta span{font-size:13px;opacity:.72}
+.flv-buy{display:flex;align-items:center;gap:24px;margin-top:44px}
+.flv-price del{opacity:.55;font-size:15px;margin-right:8px}
+.flv-price strong{font-size:28px;font-weight:900;letter-spacing:-.02em}
+.flv-buy .btn{background:var(--fo,#FFF4E4);color:var(--fc,#5A3325)}
+@media (max-width:900px){
+  .flv{padding:72px 0 80px}
+  .flv-top{flex-direction:column;align-items:flex-start;margin-bottom:36px}
+  .flv-tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:2px var(--pad);width:calc(100% + var(--pad)*2);scrollbar-width:none}
+  .flv-tabs::-webkit-scrollbar{display:none}
+  .flv-tab{flex:none}
+  .flv-body{grid-template-columns:1fr;gap:36px}
+  .flv-name{font-size:22px}.flv-taste{font-size:16px}
+  .flv-meta b{font-size:24px}
+  .flv-buy{flex-direction:column;align-items:stretch;gap:16px}
+}
+
+/* 기획전 */
+.shop{padding:128px 0}
+.shop-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.shop-kicker{font-size:15px;font-weight:800;color:var(--red);margin-bottom:16px}
+.cd{display:flex;gap:6px;align-items:flex-end}
+.cd div{display:flex;flex-direction:column;align-items:center}
+.cd b{display:block;min-width:64px;padding:10px 0;background:var(--ink);color:var(--cream);border-radius:10px;font-size:30px;font-weight:900;text-align:center;letter-spacing:-.02em}
+.cd span{font-size:12px;margin-top:6px;opacity:.6}
+.cd-l{font-size:13px;font-weight:700;margin-bottom:10px;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 24px}
+.pd{position:relative;display:block}
+.pd-img{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--c)}
+.pd-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.pd:hover .pd-img img{transform:scale(1.05)}
+.pd-tag{position:absolute;top:14px;left:14px;z-index:1;background:var(--ink);color:var(--cream);font-size:12px;font-weight:800;padding:5px 10px;border-radius:6px;letter-spacing:.02em}
+.pd-add{position:absolute;right:14px;bottom:14px;z-index:1;width:48px;height:48px;border-radius:24px;background:var(--red);color:#fff;font-size:26px;line-height:48px;text-align:center;
+  transform:translateY(8px);opacity:0;transition:.3s var(--ease)}
+.pd:hover .pd-add,.pd-add:focus-visible{transform:none;opacity:1}
+.pd-name{font-size:18px;font-weight:800;margin-top:18px;letter-spacing:-.02em}
+.pd-sub{font-size:14px;opacity:.65;margin-top:2px}
+.pd-price{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.pd-price .off{color:var(--red);font-weight:900;font-size:18px}
+.pd-price strong{font-size:18px;font-weight:900}
+.pd-price del{font-size:13px;opacity:.45}
+.pd-rate{font-size:13px;margin-top:6px;opacity:.7}
+.pd-rate b{color:var(--red)}
+.pd.wide{grid-column:span 2}
+.pd.wide .pd-img{aspect-ratio:auto;height:0;padding-bottom:calc(50% - 12px)}
+.pd.wide .pd-img{background:#FCF1E1}
+.pd.wide .pd-img img{position:absolute;inset:0;object-fit:contain}
+.pd.wide .pd-name{font-size:26px}
+@media (max-width:1024px){.grid{grid-template-columns:repeat(2,1fr);gap:36px 16px}.pd.wide .pd-img{padding-bottom:calc(50% - 8px)}}
+@media (max-width:768px){
+  .shop{padding:80px 0}
+  .shop-hd{flex-direction:column;align-items:flex-start;margin-bottom:36px}
+  .cd b{min-width:52px;font-size:24px}
+  .cd-l{text-align:left}
+  .pd-add{opacity:1;transform:none;width:40px;height:40px;line-height:40px;font-size:22px;right:10px;bottom:10px}
+  .pd-name{font-size:16px;margin-top:12px}.pd-price strong,.pd-price .off{font-size:16px}
+  .pd.wide .pd-name{font-size:20px}
+}
+
+/* 비교 */
+.why{background:var(--ink);color:var(--cream);padding:128px 0}
+.why-g{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;align-items:start}
+.cmp{width:100%;border-collapse:collapse;font-size:17px}
+.cmp th,.cmp td{padding:22px 16px;text-align:left;border-bottom:1px solid rgba(255,244,228,.16)}
+.cmp thead th{font-size:14px;font-weight:700;opacity:.7;padding-top:0}
+.cmp thead th.us{opacity:1;color:var(--ink);background:var(--red);border-radius:12px 12px 0 0;padding-top:16px;text-align:center}
+.cmp td.us{background:rgba(255,75,38,.14);font-weight:900;font-size:22px;color:#fff;text-align:center}
+.cmp tbody tr:last-child td.us{border-radius:0 0 12px 12px}
+.cmp td.them{opacity:.6;text-align:center}
+.cmp th[scope=row]{font-weight:600}
+.why-foot{font-size:13px;opacity:.5;margin-top:20px}
+@media (max-width:900px){
+  .why{padding:80px 0}.why-g{grid-template-columns:1fr;gap:40px}
+  .cmp{font-size:15px}.cmp th,.cmp td{padding:16px 8px}.cmp td.us{font-size:18px}
+}
+
+/* 루틴 */
+.rt{padding:128px 0 0}
+.rt-hd{margin-bottom:72px}
+.rt-row{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.rt-row:nth-child(even) .rt-ph{order:2}
+.rt-ph{position:relative;overflow:hidden;aspect-ratio:3/2;align-self:stretch}
+.rt-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rt-tx{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(32px,6vw,104px)}
+.rt-tx .rt-time{opacity:1;margin:0;font-size:clamp(56px,7vw,104px);font-weight:900;letter-spacing:-.05em;line-height:1}
+.rt-tx h3{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:24px}
+.rt-tx p{font-size:18px;line-height:1.7;margin-top:14px;opacity:.78}
+.rt-tx .pick{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-weight:700;font-size:15px}
+.rt-tx .pick i{width:28px;height:28px;border-radius:6px;background:var(--c)}
+.rt-row.a .rt-tx{background:var(--berry)}
+.rt-row.b .rt-tx{background:var(--banana)}
+.rt-row.c .rt-tx{background:var(--matcha);color:var(--cream)}
+@media (max-width:768px){
+  .rt{padding:80px 0 0}.rt-hd{margin-bottom:40px}
+  .rt-row{grid-template-columns:1fr;min-height:0}
+  .rt-row:nth-child(even) .rt-ph{order:0}
+  .rt-ph{aspect-ratio:3/2}
+  .rt-tx{padding:40px var(--pad) 48px}
+  .rt-tx h3{font-size:22px;margin-top:16px}.rt-tx p{font-size:16px}
+}
+
+/* 후기 */
+.rv-sec{padding:128px 0;overflow:hidden}
+.rv-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.score{text-align:right}
+.score b{font-size:88px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.score p{font-size:14px;opacity:.65;margin-top:8px}
+.stars{color:var(--red);letter-spacing:2px;font-size:18px}
+.rv-track{display:flex;gap:20px;width:max-content;animation:tick 60s linear infinite}
+.rv-track:hover{animation-play-state:paused}
+.q{width:360px;flex:none;padding:32px 30px;border-radius:20px;background:var(--c);color:var(--o,var(--ink))}
+.q p{font-size:18px;line-height:1.6;font-weight:600;letter-spacing:-.02em;min-height:116px}
+.q footer{display:flex;justify-content:space-between;margin-top:24px;font-size:13px;opacity:.75}
+@media (max-width:768px){
+  .rv-sec{padding:80px 0}.rv-hd{flex-direction:column;align-items:flex-start;margin-bottom:36px}
+  .score{text-align:left}.score b{font-size:64px}
+  .q{width:280px;padding:26px 22px}.q p{font-size:16px;min-height:104px}
+}
+
+/* 맛보기 세트 */
+.smp{background:var(--red);color:var(--cream);overflow:hidden}
+.smp .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;padding-top:112px;padding-bottom:112px}
+.smp h2{font-size:clamp(40px,5.6vw,80px);font-weight:900;line-height:1.04;letter-spacing:-.05em}
+.smp p{font-size:19px;margin-top:22px;line-height:1.65}
+.smp-price{display:flex;align-items:baseline;gap:12px;margin-top:36px}
+.smp-price del{opacity:.6}
+.smp-price strong{font-size:40px;font-weight:900;letter-spacing:-.03em}
+.smp .btn{margin-top:28px;background:var(--cream);color:var(--red)}
+.smp-img{border-radius:24px;overflow:hidden;background:var(--cream)}
+@media (max-width:768px){.smp .wrap{grid-template-columns:1fr;padding-top:72px;padding-bottom:72px;gap:36px}.smp p{font-size:16px}.smp .btn{width:100%}}
+
+/* FAQ */
+.faq{padding:128px 0}
+.faq-g{display:grid;grid-template-columns:1fr 1.6fr;gap:80px}
+.faq details{border-bottom:2px solid var(--ink)}
+.faq details:first-child{border-top:2px solid var(--ink)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-size:20px;font-weight:800;letter-spacing:-.02em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;position:relative;width:20px;height:20px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:currentColor;transition:transform .3s var(--ease)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq details p{padding:0 40px 28px 0;font-size:17px;line-height:1.75;opacity:.8}
+@media (max-width:768px){.faq{padding:80px 0}.faq-g{grid-template-columns:1fr;gap:32px}.faq summary{font-size:17px;padding:20px 0}.faq details p{font-size:15px;padding-right:0}}
+
+/* 메인 모션 */
+.hero-bg img.d{transform-origin:right bottom;animation:heroIn 1.6s var(--ease) both}
+@keyframes heroIn{from{opacity:0;scale:1.05}}
+.hero-bg img.m{animation:fade 1.2s .3s var(--ease) both}
+.flv-en.swap,.flv-name.swap,.flv-taste.swap{animation:swapIn .7s var(--ease) both}
+.flv-name.swap{animation-delay:.06s}.flv-taste.swap{animation-delay:.12s}
+@keyframes swapIn{from{opacity:0;transform:translateY(22px)}}
+
+.smp-img img{transition:scale 1.6s var(--ease)}
+.cmp tbody tr{opacity:0;transform:translateX(-12px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in .cmp tbody tr{opacity:1;transform:none}
+.rv.in .cmp tbody tr:nth-child(2){transition-delay:.08s}.rv.in .cmp tbody tr:nth-child(3){transition-delay:.16s}
+.rv.in .cmp tbody tr:nth-child(4){transition-delay:.24s}.rv.in .cmp tbody tr:nth-child(5){transition-delay:.32s}
+.flv-tab{transition:opacity .25s,background .25s,transform .25s var(--ease)}
+.flv-tab:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.cmp tbody tr{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="gD" d="M0,0 H38 A50,50 0 0 1 38,100 H0 Z M26,26 H38 A24,24 0 0 1 38,74 H26 Z"/>
+    <path id="gA" d="M0,100 V44 A44,44 0 0 1 88,44 V100 H62 V80 H26 V100 Z M26,56 H62 V44 A18,18 0 0 0 26,44 Z"/>
+    <path id="gN" d="M0,100 V0 H26 L62,54 V0 H88 V100 H62 L26,46 V100 Z"/>
+    <symbol id="word" viewBox="0 0 588 100"><g fill-rule="evenodd"><use href="#gD"/><use href="#gA" x="100"/><use href="#gN" x="200"/><use href="#gD" x="300"/><use href="#gA" x="400"/><use href="#gN" x="500"/></g></symbol>
+    <symbol id="sym" viewBox="0 0 400 400"><rect width="400" height="400" rx="64" fill="#FF4B26"/><g fill="#FFF4E4" fill-rule="evenodd"><use href="#gD" x="56" y="92"/><use href="#gA" x="156" y="92"/><use href="#gN" x="256" y="92"/><use href="#gD" x="56" y="208"/><use href="#gA" x="156" y="208"/><use href="#gN" x="256" y="208"/></g></symbol>
+  </defs>
+</svg>
+
+<p class="notice">첫 주문이라면 <b>6종 맛보기 세트 16,900원</b> · 3만 원 이상 무료배송</p>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="hd-logo" href="index.html" aria-label="단단 DANDAN 홈">
+      <svg class="sym"><use href="#sym"/></svg>
+      <svg class="word" fill="#1B1411"><use href="#word"/></svg>
+    </a>
+    <nav class="hd-nav" aria-label="주 메뉴">
+      <a href="#shop">기획전</a>
+      <a href="#flavors">맛 고르기</a>
+      <a href="#why">왜 단단</a>
+      <a href="#reviews">후기</a>
+    </nav>
+    <div class="hd-util">
+      <a class="hd-cart" href="#" data-cart-open aria-label="장바구니"><svg class="bag" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lbl">장바구니</span><span class="cnt num" data-cart-count>0</span></a>
+      <button class="hd-menu" type="button" aria-label="메뉴"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="mnav" aria-label="모바일 메뉴">
+  <a href="#shop">기획전</a><a href="#flavors">맛 고르기</a><a href="#why">왜 단단</a><a href="#reviews">후기</a><a href="detail.html?p=sampler">맛보기 세트</a>
+</nav>
+
+<main>
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img class="d" src="images/hero-main.png" alt="여섯 가지 색의 단단 종이팩이 블록처럼 쌓여 있는 모습">
+      <img class="m" src="images/hero-mobile.png" alt="">
+    </div>
+    <div class="wrap">
+      <h1 class="hero-h"><span class="ln"><span>하루 한 팩,</span></span><span class="ln"><span><em>단단</em>하게</span></span></h1>
+      <p class="hero-p">따는 순간 단백질 24g.<br>흔들지 않아도 부드럽게 넘어가요.</p>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="detail.html?p=sampler">맛보기 세트 16,900원 <span class="arr">→</span></a>
+        <a class="btn btn-line" href="#flavors">여섯 가지 맛 보기</a>
+      </div>
+      <div class="facts">
+        <div><b class="num"><span data-count="24">24</span><small>g</small></b><span>단백질</span></div>
+        <div><b class="num"><span data-count="1">1</span><small>g</small></b><span>당류</span></div>
+        <div><b class="num"><span data-count="165">165</span><small>kcal</small></b><span>한 팩 열량</span></div>
+        <div><b class="num">0<small>g</small></b><span>유당</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tick" aria-hidden="true"><div class="tick-in">
+    <span>PROTEIN 24g</span><span>SUGAR 1g</span><span>LACTOSE FREE</span><span>NO SHAKE NEEDED</span><span>6 FLAVORS</span>
+    <span>PROTEIN 24g</span><span>SUGAR 1g</span><span>LACTOSE FREE</span><span>NO SHAKE NEEDED</span><span>6 FLAVORS</span>
+  </div></div>
+
+  <!-- 기획전 -->
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="shop-hd">
+        <div class="rv">
+          <p class="shop-kicker">12월 기획전</p>
+          <h2 class="sec-h" data-lines>단단한 겨울 루틴,<br>맛별 박스 14% 할인</h2>
+        </div>
+        <div class="rv">
+          <p class="cd-l">12월 31일 자정까지</p>
+          <div class="cd num" data-countdown="2026-12-31T23:59:59+09:00">
+            <div><b data-d>00</b><span>일</span></div><div><b data-h>00</b><span>시간</span></div><div><b data-m>00</b><span>분</span></div><div><b data-s>00</b><span>초</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid" data-grid></div>
+    </div>
+  </section>
+
+  <!-- 맛 고르기 -->
+  <section class="flv" id="flavors" aria-label="맛 고르기">
+    <div class="wrap">
+      <div class="flv-top">
+        <h2 class="sec-h" data-lines>오늘은<br>어떤 맛으로?</h2>
+        <div class="flv-tabs" role="tablist" data-tabs></div>
+      </div>
+      <div class="flv-body">
+        <div class="flv-img"><img class="bob" data-f-img src="images/pack-choco.png" alt=""></div>
+        <div>
+          <p class="flv-en" data-f-en>CHOCO</p>
+          <h3 class="flv-name" data-f-name>꾸덕 초코</h3>
+          <p class="flv-taste" data-f-taste></p>
+          <div class="flv-meta">
+            <div><b class="num">24g</b><span>단백질</span></div>
+            <div><b class="num">1g</b><span>당류</span></div>
+            <div><b class="num">165</b><span>kcal</span></div>
+          </div>
+          <div class="flv-buy">
+            <p class="flv-price"><del class="num">34,800원</del><strong class="num">29,800원</strong> <span>/ 12팩</span></p>
+            <a class="btn" href="#" data-f-add data-add="choco">장바구니 담기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 비교 -->
+  <section class="why" id="why">
+    <div class="wrap why-g">
+      <div class="rv">
+        <h2 class="sec-h" data-lines>같은 단백질 음료라도,<br>여기서 갈려요.</h2>
+        <p class="sec-p">숫자로 고르는 게 제일 정확해요.<br class="pc">한 팩 기준으로 나란히 놓아 봤어요.</p>
+      </div>
+      <div class="rv">
+        <table class="cmp">
+          <thead><tr><th scope="col"><span class="sr">항목</span></th><th scope="col" class="us">단단</th><th scope="col" style="text-align:center">흔한 단백질 음료</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">단백질</th><td class="us num">24g</td><td class="them num">15~20g</td></tr>
+            <tr><th scope="row">당류</th><td class="us num">1g</td><td class="them num">5~10g</td></tr>
+            <tr><th scope="row">유당</th><td class="us">없음</td><td class="them">들어 있음</td></tr>
+            <tr><th scope="row">마시기 전에</th><td class="us">바로</td><td class="them">흔들기</td></tr>
+            <tr><th scope="row">보관</th><td class="us">실온</td><td class="them">냉장</td></tr>
+          </tbody>
+        </table>
+        <p class="why-foot">흔한 단백질 음료 수치는 시중 제품의 일반적인 범위이며 제품마다 다를 수 있어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 루틴 -->
+  <section class="rt" aria-label="하루 루틴">
+    <div class="wrap rt-hd rv">
+      <h2 class="sec-h" data-lines>가방에 넣어 두면,<br>하루에 세 번 꺼내요.</h2>
+    </div>
+    <div class="rt-row a">
+      <div class="rt-ph zoom"><img src="images/life-bag.png" alt="출근길 에코백에서 딸기 맛 단단을 꺼내는 손" loading="lazy"></div>
+      <div class="rt-tx rv">
+        <p class="rt-time num">08:10</p>
+        <h3>아침 거른 출근길</h3>
+        <p>빨대만 꽂으면 끝.<br>지하철 두 정거장이면 다 마셔요.</p>
+        <span class="pick"><i style="background:#FF7096;box-shadow:0 0 0 2px #1B1411"></i>새콤 딸기 추천</span>
+      </div>
+    </div>
+    <div class="rt-row b">
+      <div class="rt-ph zoom"><img src="images/life-office.png" alt="사무실 책상 노트북 옆에 놓인 초코·말차 맛 단단" loading="lazy"></div>
+      <div class="rt-tx rv">
+        <p class="rt-time num">16:00</p>
+        <h3>과자 대신 한 팩</h3>
+        <p>당 떨어지는 오후 네 시.<br>달달한 간식 대신 단백질로 채워요.</p>
+        <span class="pick"><i style="background:#5A3325"></i>꾸덕 초코 추천</span>
+      </div>
+    </div>
+    <div class="rt-row c">
+      <div class="rt-ph zoom"><img src="images/life-gym.png" alt="운동을 마치고 바나나 맛 단단을 마시는 여성" loading="lazy"></div>
+      <div class="rt-tx rv">
+        <p class="rt-time num">19:40</p>
+        <h3>운동 끝나고 30분 안에</h3>
+        <p>쉐이커 챙기고 씻을 필요 없이.<br>락커에서 바로 마셔요.</p>
+        <span class="pick"><i style="background:#FFD43B"></i>든든 바나나 추천</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 후기 -->
+  <section class="rv-sec" id="reviews">
+    <div class="wrap rv-hd">
+      <h2 class="sec-h" data-lines>마셔 본 사람들이<br>먼저 말해요.</h2>
+      <div class="score rv"><p class="stars" aria-hidden="true">★★★★★</p><b class="num" data-count="4.9">4.9</b><p>구매 후기 11,530개 평균</p></div>
+    </div>
+    <div class="rv-track" data-reviews></div>
+  </section>
+
+  <!-- 맛보기 세트 -->
+  <section class="smp">
+    <div class="wrap">
+      <div class="rv">
+        <h2 data-lines>뭘 고를지<br>모르겠다면,<br>여섯 개 다.</h2>
+        <p>맛별로 한 팩씩 담은 맛보기 세트.<br>내 입에 맞는 맛을 찾고 박스로 넘어가세요.</p>
+        <div class="smp-price"><del class="num">19,800원</del><strong class="num">16,900원</strong></div>
+        <a class="btn" href="#" data-add="sampler">맛보기 세트 담기 <span class="arr">→</span></a>
+      </div>
+      <div class="smp-img rv zoom"><img src="images/set-all.png" alt="여섯 가지 맛 단단 종이팩이 나란히 놓인 모습" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="wrap faq-g">
+      <h2 class="sec-h" data-lines>자주 묻는 질문</h2>
+      <div class="rv">
+        <details open><summary>하루에 몇 팩 마시면 되나요?<i></i></summary><p>한 팩이면 단백질 24g이에요. 식사로 단백질을 충분히 먹지 못한 날엔 아침과 운동 후 두 번에 나눠 마셔도 좋아요.</p></details>
+        <details><summary>꼭 냉장 보관해야 하나요?<i></i></summary><p>뜯기 전에는 실온 보관하면 돼요. 차갑게 마시면 더 맛있고, 뜯은 뒤에는 바로 드세요.</p></details>
+        <details><summary>우유를 마시면 배가 아픈데 괜찮을까요?<i></i></summary><p>유당을 뺀 락토프리 제품이라 우유가 맞지 않는 분도 편하게 드실 수 있어요. 다만 우유 단백질 알레르기가 있다면 피해 주세요.</p></details>
+        <details><summary>배송은 얼마나 걸리나요?<i></i></summary><p>평일 오후 2시 전 주문은 당일 출고해요. 받기까지 보통 1~2일 걸리고, 3만 원 이상이면 무료배송이에요.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <svg class="ft-word" fill="#FFF4E4" aria-label="DANDAN"><use href="#word"/></svg>
+        <p class="ft-slogan">하루 한 팩, 단단하게</p>
+      </div>
+      <div class="ft-links">
+        <div><h3>쇼핑</h3><a href="#shop">12월 기획전</a><a href="#flavors">맛 고르기</a><a href="detail.html?p=sampler">맛보기 세트</a></div>
+        <div><h3>고객센터</h3><a href="#">1588-0024</a><a href="#">평일 10:00 – 17:00</a><a href="#">1:1 문의</a></div>
+      </div>
+    </div>
+    <div class="ft-info">
+      <p><span>(주)단단푸드</span><span>대표 김단단</span><span>사업자등록번호 000-00-00000</span><span>통신판매업 제2026-서울성수-0000호</span></p>
+      <p><span>서울특별시 성동구 성수이로 00, 4층</span><span>hello@dandan.kr</span></p>
+      <p>© 2026 DANDAN. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DANDAN;
+
+  /* 기획전 상품 목록 */
+  var order = [D.set].concat(D.products);
+  document.querySelector('[data-grid]').innerHTML = order.map(function (p, i) {
+    var off = Math.round((1 - p.price / p.list) * 100);
+    return '<a class="pd rv' + (i === 0 ? ' wide' : '') + '" href="detail.html?p=' + p.id + '" style="--c:' + p.color + ';transition-delay:' + ((i % 4) * 0.08) + 's">' +
+      '<div class="pd-img">' + (p.tag ? '<span class="pd-tag">' + p.tag + '</span>' : '') +
+      '<img src="' + D.img(p) + '" alt="' + p.name + '" loading="lazy">' +
+      '<span class="pd-add" role="button" tabindex="0" data-add="' + p.id + '" aria-label="' + p.name + ' 장바구니 담기">+</span></div>' +
+      '<p class="pd-name">' + p.name + '</p><p class="pd-sub">' + (p.id === 'sampler' ? '6가지 맛 × 1팩' : '250ml × 12팩') + '</p>' +
+      '<p class="pd-price num"><span class="off">' + off + '%</span><strong>' + D.won(p.price) + '</strong><del>' + D.won(p.list) + '</del></p>' +
+      '<p class="pd-rate num"><b>★ ' + p.rate.toFixed(1) + '</b> 후기 ' + p.rev.toLocaleString('ko-KR') + '</p></a>';
+  }).join('');
+
+  /* 맛 고르기 */
+  var tabs = document.querySelector('[data-tabs]');
+  var sec = document.getElementById('flavors');
+  tabs.innerHTML = D.products.map(function (p, i) {
+    return '<button class="flv-tab" type="button" role="tab" aria-selected="' + (i === 0) + '" data-f="' + p.id + '" style="--c:' + p.color + '"><i></i>' + p.name + '</button>';
+  }).join('');
+  var fImg = document.querySelector('[data-f-img]');
+  function setFlavor(id, first) {
+    var p = D.find(id);
+    sec.style.setProperty('--fc', p.color); sec.style.setProperty('--fo', p.on);
+    tabs.querySelectorAll('.flv-tab').forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-f') === id); });
+    ['[data-f-en]', '[data-f-name]', '[data-f-taste]'].forEach(function (sel, k) {
+      var n = document.querySelector(sel);
+      n.textContent = [p.en, p.name, p.taste][k];
+      if (!first) { n.classList.remove('swap'); void n.offsetWidth; n.classList.add('swap'); }
+    });
+    document.querySelector('[data-f-add]').setAttribute('data-add', p.id);
+    fImg.alt = p.name + ' 종이팩';
+    if (first) { fImg.src = D.img(p); return; }
+    fImg.classList.add('out');
+    setTimeout(function () { fImg.src = D.img(p); fImg.onload = function () { fImg.classList.remove('out'); }; }, 220);
+  }
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) setFlavor(b.getAttribute('data-f')); });
+  setFlavor('choco', true);
+
+  /* 후기 */
+  var R = [
+    ['든든 바나나', '단백질 음료 특유의 텁텁함이 없어요. 그냥 맛있는 바나나우유 같아서 매일 아침 마셔요.', '김*연 · 30대'],
+    ['꾸덕 초코', '운동 끝나고 락커에서 바로 마실 수 있는 게 제일 좋아요. 쉐이커 설거지 해방.', '박*준 · 20대'],
+    ['쌉쌀 말차', '말차 맛이 진짜 쌉쌀해요. 단맛 싫어하는 사람한테 딱이에요.', '이*수 · 30대'],
+    ['새콤 딸기', '오후에 과자 대신 하나씩 먹고 있어요. 2주째 간식 끊는 중.', '정*아 · 20대'],
+    ['바삭 쿠키', '야식 생각날 때 이거 마시면 참아져요. 쿠키 맛이 생각보다 진해요.', '최*민 · 30대'],
+    ['고소 곡물', '미숫가루 좋아하면 무조건이에요. 아침 대신으로 든든해요.', '한*영 · 40대']
+  ];
+  var html = R.map(function (r) {
+    var p = D.products.filter(function (x) { return x.name === r[0]; })[0];
+    return '<blockquote class="q" style="--c:' + p.color + ';--o:' + p.on + '"><p>“' + r[1] + '”</p><footer><span>' + r[2] + '</span><span>' + r[0] + '</span></footer></blockquote>';
+  }).join('');
+  document.querySelector('[data-reviews]').innerHTML = html + html;
+
+  /* 기획전 마감 카운트다운 */
+  var cd = document.querySelector('[data-countdown]');
+  var end = new Date(cd.getAttribute('data-countdown')).getTime();
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+    cd.querySelector('[data-d]').textContent = pad(Math.floor(s / 86400));
+    cd.querySelector('[data-h]').textContent = pad(Math.floor(s % 86400 / 3600));
+    cd.querySelector('[data-m]').textContent = pad(Math.floor(s % 3600 / 60));
+    cd.querySelector('[data-s]').textContent = pad(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* 새로 그린 요소도 등장 모션 */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-grid] .rv').forEach(function (n) { io.observe(n); });
+  } else document.querySelectorAll('[data-grid] .rv').forEach(function (n) { n.classList.add('in'); });
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.pd-add')) { e.preventDefault(); D.add(e.target.getAttribute('data-add')); }
+  });
+})();
+</script>
+</body>
+</html>

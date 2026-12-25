@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밀담 베이커리</title>
+<link rel="icon" href="images/mark.png">
+<meta name="claude:search" content="서울숲 골목의 동네 빵집 '밀담 베이커리' 원페이지 홈페이지입니다. 화면을 꽉 채운 빵 사진 히어로, 공지 띠, 흐르는 큰 영문 제목, 오늘 빵이 나오는 시간표(지금 굽는 빵 표시), 크기가 다른 사진 격자 메뉴와 가격, 빵집 이야기, 사진 위에 겹친 손님 후기 슬라이드, 케이크·대량 예약 주문, 매장 안내와 위치를 찍은 실제 지도를 담았습니다. 크림색 바탕과 짙은 갈색·버터색의 잡지 같은 빵집 사이트입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:wght@400;500&display=swap">
+<style>
+/* VOICE  다정하지만 수다스럽지 않은 동네 빵집. 짧게, 구체적으로
+   IDEA   빵집 잡지 — 레퍼런스: 꽉 찬 음식 사진, 자간 넓은 큰 영문, 크기 다른 사진 격자, 사진 위에 겹친 글 상자
+   PICTURE 도마 위 갓 구운 빵, 반죽하는 손, 아침 햇살 창가
+   COLOUR+TYPE 크림 #fffaf1 · 밀 #f3e6d2 · 짙은 갈색 #2b1b12 · 버터 #f2b632 / 제목 Gowun Batang, 본문 Pretendard, 영문 Cormorant
+   LAYOUT 풀 히어로 → 공지 띠 → 굽는 시간 → 메뉴 격자 → 이야기 → 후기(사진+겹친 상자) → 예약 → 매장 → 사진 푸터 */
+:root{color-scheme:light;--brown:#2b1b12;--crust:#6b4226;--cream:#fffaf1;--wheat:#f3e6d2;--butter:#f2b632;--ink:#2b1b12;--mute:#7a6555;--line:#e6d8c2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.75 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.serif-en{font-family:"Cormorant Garamond",serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(80px,9vw,130px) 0}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;height:72px;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+header.on{background:var(--cream);color:var(--brown);box-shadow:0 1px 0 var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:100%}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Gowun Batang",serif;font-size:21px;font-weight:700}
+.logo small{display:block;font:500 10px/1 Pretendard,sans-serif;letter-spacing:.3em;opacity:.75;margin-top:2px}
+nav ul{display:flex;gap:40px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+nav a{opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--butter)}
+.pill{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 20px;border-radius:999px;border:1px solid currentColor;font-size:14px;font-weight:600;white-space:nowrap}
+.menu{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
+.menu i{display:block;width:22px;height:2px;margin:5px auto;background:currentColor;transition:transform .25s,opacity .25s}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:var(--brown)}
+.hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.8s ease,transform 9s cubic-bezier(.2,.6,.3,1)}
+.hs img.on{opacity:1;transform:scale(1)}
+.hs img.off{opacity:0;transform:scale(1.02)}
+@keyframes slowzoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,14,8,.55) 0%,rgba(25,14,8,.15) 40%,rgba(25,14,8,.65) 100%)}
+.hcopy{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;padding:0 20px}
+.tag{font:500 clamp(13px,1.2vw,16px)/1 "Cormorant Garamond",serif;letter-spacing:.6em;margin-right:-.6em;text-transform:uppercase;animation:tagin 1.8s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes tagin{from{opacity:0;letter-spacing:1.4em;margin-right:-1.4em}to{opacity:1}}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln > span{display:inline-block;transform:translateY(105%);animation:lnup 1.1s cubic-bezier(.2,.75,.2,1) both}
+.hero h1 .ln:nth-child(1) > span{animation-delay:.55s}
+.hero h1 .ln:nth-child(2) > span{animation-delay:.75s}
+@keyframes lnup{to{transform:none}}
+.hero .lead{animation:fadeup 1s ease 1.25s both}
+.hero .now{animation:fadeupc 1s ease 1.6s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:.9;transform:none}}
+@keyframes fadeupc{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translateX(-50%)}}
+.hline{display:block;width:0;height:1px;margin:26px auto 0;background:rgba(255,255,255,.6);animation:grow 1.2s ease 1.1s forwards}
+@keyframes grow{to{width:64px}}
+.hero h1{margin-top:28px;font-size:clamp(34px,4.6vw,64px);line-height:1.3}
+.hero .lead{margin-top:20px;font-size:17px;opacity:.9}
+.now{position:absolute;left:50%;bottom:40px;z-index:2;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:rgba(255,250,241,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:14px;white-space:nowrap}
+.now b{color:var(--butter)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 0 rgba(242,182,50,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(242,182,50,0)}100%{box-shadow:0 0 0 0 rgba(242,182,50,0)}}
+
+/* notice */
+.notice{background:var(--brown);color:#f6ead7;font-size:14px}
+.notice .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.notice b{font:500 13px/1 "Cormorant Garamond",serif;letter-spacing:.3em;color:var(--butter);flex:none}
+.notice span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notice a{margin-left:auto;flex:none;font-weight:600;color:var(--butter)}
+
+/* section intro: dot + small line + huge spaced english */
+.intro{position:relative}
+.small{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.2em;color:var(--crust)}
+.small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--butter)}
+.giant{overflow:hidden;margin-top:14px;white-space:nowrap;line-height:1}
+.giant span{display:inline-block;font:400 clamp(64px,11vw,170px)/1 "Cormorant Garamond",serif;letter-spacing:.32em;color:var(--brown);animation:drift 40s linear infinite}
+.giant.light span{color:#e9dcc6}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ihead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:36px}
+.ihead h2{font-size:clamp(28px,3vw,40px);line-height:1.35}
+.ihead p{color:var(--mute);font-size:17px;justify-self:end}
+p,li,dd,q,.ds{text-wrap:pretty}
+@media(max-width:800px){br.pc{display:none}}
+
+/* bake times */
+.tt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:64px -20px 0;list-style:none;padding:0}
+.tt li{position:relative;padding:28px 20px 30px;border-top:1px solid var(--brown);border-right:1px solid var(--line)}
+.tt li:last-child{border-right:0}
+.tt time{display:block;font:500 clamp(40px,4vw,56px)/1 "Cormorant Garamond",serif;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+.tt b{display:block;margin-top:18px;font-family:"Gowun Batang",serif;font-size:18px}
+.tt .tp{display:block;aspect-ratio:4/3;overflow:hidden;margin:0 0 22px;background:var(--wheat)}
+.tt .tp img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tt li:hover .tp img{transform:scale(1.05)}
+.tt li:not(.cur) .tp img{filter:saturate(.85)}
+.tt .ds{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.tt em{position:absolute;top:-1px;left:0;right:0;height:4px;background:var(--butter);transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.tt li + li em{left:0}
+.tt li.cur em{transform:none}
+.tt li.cur time{color:var(--crust)}
+.tt li.next em{transform:none;background:#e3cfae}
+.tt li[data-badge]::after{content:attr(data-badge);position:absolute;top:-13px;left:20px;font-size:12px;font-weight:700;line-height:1;color:var(--brown);background:var(--butter);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.tt li.next[data-badge]::after{background:#efe1c8;color:var(--crust)}
+.now span{text-wrap:balance}
+
+/* menu grid */
+.menuband{background:var(--wheat)}
+.mg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;margin-top:64px}
+.mi{position:relative}
+.mi .ph{overflow:hidden}
+.mi img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mi:hover img{transform:scale(1.05)}
+.cap{position:relative;margin:-56px 0 0 28px;padding:22px 24px;width:min(340px,calc(100% - 28px));background:var(--c,#fff)}
+.cap .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cap b{font-family:"Gowun Batang",serif;font-size:20px}
+.cap strong{font:500 18px/1 "Cormorant Garamond",serif;white-space:nowrap;font-variant-numeric:lining-nums}
+.cap p{margin-top:6px;font-size:14px;color:#5b4637;line-height:1.6}
+.cap .en{display:block;font:500 12px/1 "Cormorant Garamond",serif;letter-spacing:.25em;color:var(--crust);margin-bottom:10px;text-transform:uppercase}
+.m1{grid-column:1/8}.m1 .ph{aspect-ratio:4/3}
+.m2{grid-column:9/13;margin-top:120px}.m2 .ph{aspect-ratio:4/5}
+.m3{grid-column:1/5}.m3 .ph{aspect-ratio:1}
+.m4{grid-column:5/9;margin-top:80px}.m4 .ph{aspect-ratio:1}
+.m5{grid-column:9/13}.m5 .ph{aspect-ratio:1}
+.m6{grid-column:2/9;margin-top:40px}.m6 .ph{aspect-ratio:16/9}
+.mnote{grid-column:9/13;align-self:end;color:var(--mute);font-size:15px;padding-bottom:8px}
+.mnote b{display:block;font-family:"Gowun Batang",serif;color:var(--brown);font-size:20px;margin-bottom:8px}
+
+/* story */
+.sg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;margin-top:64px;align-items:center}
+.sg .ph{aspect-ratio:5/4;overflow:hidden}
+.sg .ph img{width:100%;height:100%;object-fit:cover}
+.scard{position:relative;margin-left:-90px;background:var(--cream);padding:clamp(32px,4vw,56px);box-shadow:0 30px 60px -30px rgba(43,27,18,.35)}
+.scard h3{font-size:clamp(24px,2.4vw,32px);line-height:1.4}
+.scard p{margin-top:18px;color:var(--mute)}
+.scard p + p{margin-top:10px}
+.scard .sign{margin-top:24px;font-size:14px;color:var(--crust)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px;list-style:none;padding:0}
+.facts li{border-top:1px solid var(--brown);padding-top:22px}
+.facts b{display:block;font:700 24px/1.3 "Gowun Batang",serif}
+.facts p{margin-top:10px;font-size:15px;color:var(--mute)}
+
+/* review */
+.rvw{background:var(--brown);color:#f6ead7}
+.rvw .small{color:#e0c9a6}
+.rvw .giant span{color:#3d2a1e}
+.rg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);margin-top:64px;align-items:center}
+.rg .ph{aspect-ratio:4/3;overflow:hidden}
+.rg .ph img{width:100%;height:100%;object-fit:cover}
+.rbox{position:relative;margin-left:-120px;background:#f6e4c4;color:var(--brown);padding:clamp(36px,4vw,60px);min-height:360px;display:flex;flex-direction:column}
+.rbox .q{font:400 64px/0.6 "Cormorant Garamond",serif;color:var(--butter);height:30px}
+.slides{position:relative;flex:1;margin-top:18px}
+.rs{position:absolute;inset:0;opacity:0;transform:translateX(16px);transition:opacity .6s,transform .6s;pointer-events:none}
+.rs.on{position:relative;opacity:1;transform:none;pointer-events:auto}
+.rs p{font-family:"Gowun Batang",serif;font-size:clamp(19px,1.7vw,23px);line-height:1.65}
+.rs span{display:block;margin-top:22px;font-size:14px;color:#7a5a40}
+.rs span b{color:var(--brown);margin-right:8px}
+.rnav{display:flex;align-items:center;gap:14px;margin-top:30px;font:500 15px/1 "Cormorant Garamond",serif}
+.rnav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--brown);background:none;color:var(--brown);cursor:pointer;font-size:16px}
+.rnav button:hover{background:var(--brown);color:#f6e4c4}
+.rnav .cnt{margin-left:auto;letter-spacing:.1em}
+
+/* order */
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,7vw,110px);margin-top:56px}
+.og h3{font-size:clamp(24px,2.4vw,30px);line-height:1.45}
+.rules{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;color:var(--mute);font-size:15px}
+.rules li{display:flex;gap:14px}
+.rules li::before{content:counter(r,decimal-leading-zero);counter-increment:r;font:500 15px/1.75 "Cormorant Garamond",serif;color:var(--crust)}
+.rules{counter-reset:r}
+form{display:grid;gap:26px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+form input,form select{font:inherit;font-size:16px;height:48px;border:0;border-bottom:1px solid #cdb999;background:none;color:var(--ink);padding:0 2px;border-radius:0}
+form input:focus,form select:focus{outline:0;border-bottom-color:var(--brown)}
+.sub{justify-self:start;height:54px;padding:0 44px;border:0;border-radius:999px;background:var(--brown);color:var(--cream);font:600 16px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:12px}
+.sub:disabled{opacity:.45;cursor:default}
+.done{display:none;color:var(--crust);font-weight:600}
+
+/* visit */
+.visit{background:var(--wheat)}
+.vg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);margin-top:56px;align-items:start}
+.map{position:relative;margin:0;aspect-ratio:16/11;background:#f1e8da;overflow:hidden}
+.map img{width:100%;height:100%;object-fit:cover;filter:sepia(.35) saturate(.7) contrast(1.02)}
+.pin{position:absolute;width:0;height:0}
+.pin::before{content:"";position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--butter);border:3px solid var(--brown);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.pin::after{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:rgba(242,182,50,.35);animation:ping 2.2s ease-out infinite}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
+.pin b{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap;padding:6px 12px;border-radius:4px;background:var(--brown);color:var(--butter);font:700 13px/1.2 Pretendard,sans-serif}
+.map figcaption{position:absolute;right:6px;bottom:4px;font-size:10px;color:#555;background:rgba(255,250,241,.85);padding:1px 5px}
+.vi dl{margin:0;display:grid;gap:0}
+.vi div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid #d9c7aa}
+.vi div:first-child{border-top:1px solid var(--brown)}
+.vi dt{font-size:14px;font-weight:700;color:var(--crust)}
+.vi dd{margin:0;font-size:15px}
+.vi small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+
+/* footer */
+footer{position:relative;color:#f6ead7;overflow:hidden}
+footer .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+footer::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(30,18,10,.72)}
+.fin{position:relative;z-index:2;padding-top:clamp(80px,10vw,140px);padding-bottom:40px}
+.fword{text-align:center;font:400 clamp(26px,4.4vw,64px)/1.2 "Cormorant Garamond",serif;letter-spacing:.5em;margin-right:-.5em;white-space:nowrap}
+.fsub{text-align:center;margin-top:18px;font-size:15px;opacity:.85}
+.frow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:clamp(64px,8vw,110px);padding-top:28px;border-top:1px solid rgba(246,234,215,.25);font-size:13px;color:#d8c6ac}
+.frow b{color:#fff;font-size:15px}
+
+.top{position:fixed;right:24px;bottom:24px;z-index:50;width:56px;height:56px;border-radius:50%;border:0;background:var(--butter);color:var(--brown);font:700 12px/1 Pretendard,sans-serif;cursor:pointer;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;pointer-events:none}
+.top.on{opacity:1;transform:none;pointer-events:auto}
+
+/* motion */
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.giant span,.dot,.pin::after,.tag,.hero h1 .ln > span,.hero .lead,.hero .now,.hline{animation:none}.hero h1 .ln > span{transform:none}.hline{width:64px}.hs img{transition:none}.rs{transition:none}}
+
+@media(max-width:1000px){
+  nav{position:fixed;inset:72px 0 auto;background:var(--cream);color:var(--brown);padding:8px 24px 24px;border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0}
+  nav a{display:block;padding:14px 0}
+  header .pill{display:none}
+  .menu{display:block}
+  .menu.x i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu.x i:nth-child(2){opacity:0}
+  .menu.x i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .tt{grid-template-columns:minmax(0,1fr);margin:64px 0 0;border-top:1px solid var(--brown)}
+  .tt li{border-top:0}
+  .tt li,.tt li + li{display:grid;grid-template-columns:132px 1fr;align-items:center;gap:0 20px;padding:20px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .tt .tp{grid-row:1/4;grid-column:1;margin:0;aspect-ratio:1}
+  .tt time{font-size:34px;align-self:end}
+  .tt li b{margin-top:8px}
+  .tt li .ds{grid-column:2;align-self:start}
+  .tt li[data-badge]::after,.tt li:first-child[data-badge]::after{top:22px;left:auto;right:0}
+}
+@media(max-width:800px){
+  .ihead,.sg,.rg,.og,.vg{grid-template-columns:minmax(0,1fr)}
+  .ihead p{justify-self:start}
+  .scard,.rbox{margin:-60px 16px 0}
+  .mg{gap:40px 16px}
+  .m1,.m6{grid-column:1/-1;margin-top:0}
+  .m2,.m3,.m4,.m5{grid-column:span 6;margin-top:0}
+  .m2 .ph{aspect-ratio:1}
+  .mnote{grid-column:1/-1}
+  .cap{margin:-28px 0 0 10px;width:calc(100% - 10px);padding:16px 16px}
+  .cap .row{flex-direction:column;gap:4px}
+  .cap b{font-size:17px}
+  .cap p{display:none}
+  .m1 .cap p,.m6 .cap p{display:block}
+  .facts{grid-template-columns:minmax(0,1fr);gap:28px}
+  .now{white-space:normal;width:calc(100% - 40px);justify-content:center;text-align:center}
+  .notice span{white-space:normal;line-height:1.5}
+  .notice .wrap{height:auto;padding-top:14px;padding-bottom:14px}
+  .notice a{display:none}
+}
+@media(max-width:560px){
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .vi div{grid-template-columns:84px 1fr}
+  .tt li,.tt li + li{grid-template-columns:96px 1fr;gap:0 16px}
+  .tt time{font-size:30px}
+  .tt li b{font-size:16px}
+  .tt li .ds{font-size:13px}
+  .fword{letter-spacing:.3em;margin-right:-.3em;font-size:22px}
+  .sub{justify-self:stretch;justify-content:center}
+  .tag{font-size:11px;letter-spacing:.32em;margin-right:-.32em;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="밀담 베이커리 처음으로">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="#f2b632"><path d="M15 28V8" stroke="#f2b632" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="15" cy="5" rx="2.6" ry="4"/><ellipse cx="11" cy="11" rx="2.4" ry="3.8" transform="rotate(-35 11 11)"/><ellipse cx="19" cy="11" rx="2.4" ry="3.8" transform="rotate(35 19 11)"/><ellipse cx="11" cy="17" rx="2.4" ry="3.8" transform="rotate(-35 11 17)"/><ellipse cx="19" cy="17" rx="2.4" ry="3.8" transform="rotate(35 19 17)"/></svg>
+      <span>밀담<small>MILDAM BAKERY</small></span>
+    </a>
+    <nav id="nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="#times">굽는 시간</a></li>
+        <li><a href="#bread">오늘의 빵</a></li>
+        <li><a href="#story">밀담 이야기</a></li>
+        <li><a href="#review">손님 후기</a></li>
+        <li><a href="#visit">매장 안내</a></li>
+      </ul>
+    </nav>
+    <a class="pill" href="#order">예약 주문 →</a>
+    <button class="menu" id="menu" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="밀담 베이커리 소개">
+  <div class="hs" id="hs">
+    <img class="on" src="images/hero-bread.jpg" alt="나무 도마 위에 놓인 갓 구운 캄파뉴, 크루아상, 바게트">
+    <img src="images/hero-oven.jpg" alt="돌오븐에서 갓 구운 캄파뉴를 꺼내는 모습" loading="lazy">
+    <img src="images/baker-hands.jpg" alt="밀가루 묻은 손으로 반죽을 접는 모습" loading="lazy">
+    <img src="images/hero-shelf.jpg" alt="아침 햇살이 드는 진열대에 놓인 크루아상과 바게트" loading="lazy">
+  </div>
+  <div class="hcopy">
+    <p class="tag">Slow baked · Slowly shared</p>
+    <h1><span class="ln"><span>이틀을 기다린 반죽,</span></span><span class="ln"><span>아침마다 굽습니다</span></span></h1>
+    <i class="hline" aria-hidden="true"></i>
+    <p class="lead">서울숲 골목 안 작은 빵집, 밀담</p>
+  </div>
+  <p class="now"><i class="dot" aria-hidden="true"></i><span id="nowText">오늘 나오는 빵을 확인하고 있어요</span></p>
+</section>
+
+<div class="notice" role="note">
+  <div class="wrap">
+    <b>NOTICE</b>
+    <span>12월 연말 홀케이크 예약을 받고 있어요. 픽업 이틀 전까지 신청해 주세요.</span>
+    <a href="#order">예약하기 →</a>
+  </div>
+</div>
+
+<section class="band intro" id="times">
+  <div class="wrap">
+    <p class="small rv">오늘 굽는 시간</p>
+  </div>
+  <div class="giant rv d1" aria-hidden="true"><span>BAKE TIME · BAKE TIME · BAKE TIME · BAKE TIME · </span></div>
+  <div class="wrap">
+    <div class="ihead">
+      <h2 class="rv d1">빵마다 오븐에서<br>나오는 시간이 다릅니다</h2>
+      <p class="rv d2">가장 맛있을 때 맞춰 오시도록 굽는 시간을 정해 두었어요. <br class="pc">갓 나온 빵에는 노란 표시가 붙어요.</p>
+    </div>
+    <ol class="tt rv d2" id="tt"></ol>
+  </div>
+</section>
+
+<section class="band intro menuband" id="bread">
+  <div class="wrap"><p class="small rv">오늘의 빵</p></div>
+  <div class="giant light rv d1" aria-hidden="true"><span>BREAD ALL DAY · BREAD ALL DAY · BREAD ALL DAY · </span></div>
+  <div class="wrap">
+    <div class="ihead">
+      <h2 class="rv d1">매일 굽는<br>여섯 가지 빵</h2>
+      <p class="rv d2">식사빵부터 구움과자까지, 그날 구운 빵만 올려요. <br class="pc">무화과 캄파뉴는 주말에만 나와요.</p>
+    </div>
+    <div class="mg" id="mg"></div>
+  </div>
+</section>
+
+<section class="band intro" id="story">
+  <div class="wrap"><p class="small rv">밀담 이야기</p></div>
+  <div class="giant rv d1" aria-hidden="true"><span>OUR STORY · OUR STORY · OUR STORY · OUR STORY · </span></div>
+  <div class="wrap">
+    <div class="sg">
+      <div class="ph rv"><img src="images/store-window.jpg" alt="아침 햇살이 드는 밀담 베이커리 창가 자리와 진열대" loading="lazy"></div>
+      <div class="scard rv d2">
+        <h3>밀(밀가루)과 담(이야기),<br>그래서 밀담입니다</h3>
+        <p>빵은 기다린 만큼 맛이 납니다. 반죽은 이틀 동안 천천히 발효하고, 갓 나온 빵은 창가 자리에서 바로 드실 수 있게 했어요.</p>
+        <p>빵을 고르며 나누는 짧은 대화까지,<br>동네 빵집이 할 수 있는 일을 하고 싶었습니다.</p>
+        <p class="sign">— 밀담 베이커리 대표 윤다온</p>
+      </div>
+    </div>
+    <ul class="facts">
+      <li class="rv"><b>48시간 저온 발효</b><p>반죽을 이틀 동안 낮은 온도에서 숙성해, <br class="pc">속이 편하고 풍미가 깊습니다.</p></li>
+      <li class="rv d1"><b>그날 구운 빵만</b><p>남은 빵은 다음 날 팔지 않아요. <br class="pc">저녁에 가까운 나눔 단체로 보냅니다.</p></li>
+      <li class="rv d2"><b>창가 여섯 자리</b><p>작은 매장이지만, <br class="pc">갓 나온 빵과 커피를 앉아서 드실 수 있어요.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band intro rvw" id="review">
+  <div class="wrap"><p class="small rv">손님 후기</p></div>
+  <div class="giant rv d1" aria-hidden="true"><span>REVIEW · REVIEW · REVIEW · REVIEW · REVIEW · </span></div>
+  <div class="wrap">
+    <div class="rg">
+      <div class="ph rv"><img src="images/baker-hands.jpg" alt="밀가루 묻은 손으로 반죽을 접는 모습" loading="lazy"></div>
+      <div class="rbox rv d2" aria-roledescription="슬라이드" aria-label="손님 후기">
+        <span class="q" aria-hidden="true">“</span>
+        <div class="slides" id="slides" aria-live="polite"></div>
+        <div class="rnav"><button id="rprev" aria-label="이전 후기">←</button><button id="rnext" aria-label="다음 후기">→</button><span class="cnt" id="cnt">01 / 06</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band intro" id="order">
+  <div class="wrap"><p class="small rv">예약 주문</p></div>
+  <div class="giant light rv d1" aria-hidden="true"><span>PRE-ORDER · PRE-ORDER · PRE-ORDER · PRE-ORDER · </span></div>
+  <div class="wrap">
+    <div class="og">
+      <div>
+        <h3 class="rv">케이크와 대량 주문은<br>이틀 전에 알려 주세요</h3>
+        <ol class="rules rv d1">
+          <li>홀케이크와 답례용 구움과자는 픽업 2일 전까지 예약을 받아요.</li>
+          <li>빵 10개 이상은 원하시는 시간에 맞춰 따로 구워 둡니다.</li>
+          <li>확인 문자를 받으시면 예약이 확정됩니다.</li>
+        </ol>
+      </div>
+      <form id="fm" class="rv d2">
+        <div class="row2">
+          <label>이름<input id="f-name" required autocomplete="name"></label>
+          <label>연락처<input id="f-tel" type="tel" required inputmode="tel" placeholder="010-0000-0000"></label>
+        </div>
+        <div class="row2">
+          <label>주문 품목<select id="f-item"><option>홀케이크</option><option>답례용 구움과자</option><option>빵 대량 주문</option><option>기타</option></select></label>
+          <label>픽업 날짜<input id="f-date" type="date" required></label>
+        </div>
+        <button class="sub" type="submit">예약 신청하기 <span aria-hidden="true">→</span></button>
+        <p class="done" id="done" role="status">예약 신청을 받았어요. 확인 문자를 보내 드릴게요.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band intro visit" id="visit">
+  <div class="wrap"><p class="small rv">매장 안내</p></div>
+  <div class="giant light rv d1" aria-hidden="true"><span>VISIT US · VISIT US · VISIT US · VISIT US · </span></div>
+  <div class="wrap">
+    <div class="vg">
+      <figure class="map rv">
+        <img src="images/map.jpg" alt="서울숲역 근처 지도. 서울숲역 북동쪽 골목에 밀담 베이커리 위치 표시" loading="lazy">
+        <span class="pin" style="left:63.95%;top:27.55%"><b>밀담 베이커리</b></span>
+        <figcaption>© OpenStreetMap contributors</figcaption>
+      </figure>
+      <div class="vi rv d2">
+        <h3 style="font-size:clamp(24px,2.4vw,30px);line-height:1.45;margin-bottom:28px">골목 안 노란 간판을<br>찾아 주세요</h3>
+        <dl>
+          <div><dt>영업 시간</dt><dd>화–일 07:30 – 19:00 · 월요일 휴무<small>빵이 일찍 다 나가면 문을 먼저 닫을 수 있어요</small></dd></div>
+          <div><dt>주소</dt><dd>서울특별시 성동구 밀담길 18, 1층</dd></div>
+          <div><dt>오시는 길</dt><dd>서울숲역 4번 출구에서 걸어서 5분<small>큰길을 따라오다 첫 골목으로 들어오세요</small></dd></div>
+          <div><dt>전화</dt><dd>02-017-3048</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img class="bg" src="images/hero-bread.jpg" alt="" loading="lazy">
+  <div class="wrap fin">
+    <p class="fword">MILDAM BAKERY</p>
+    <p class="fsub">천천히 발효한 빵, 천천히 나누는 이야기</p>
+    <div class="frow">
+      <div><b>밀담 베이커리</b><br>대표 윤다온 · 사업자등록번호 315-81-40207<br>서울특별시 성동구 밀담길 18, 1층 · 02-017-3048</div>
+      <div>개인정보처리방침 · 이용약관<br>© MILDAM BAKERY. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<button class="top" id="toTop" aria-label="맨 위로">TOP</button>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // hero slideshow
+  const hs=[...document.querySelectorAll('#hs img')];let hi=0;
+  if(!reduce&&hs.length>1)setInterval(()=>{if(document.hidden)return;const prev=hs[hi];hi=(hi+1)%hs.length;hs[hi].classList.remove('off');hs[hi].classList.add('on');prev.classList.remove('on');prev.classList.add('off');setTimeout(()=>prev.classList.remove('off'),1900)},6000);
+
+  // bake times
+  const times = [
+    ['07:30',450,'바게트 · 캄파뉴','아침 식사빵이 가장 먼저 나와요','baguette'],
+    ['09:00',540,'버터 크루아상','겹이 가장 바삭할 때예요','croissant'],
+    ['11:00',660,'우유 식빵 · 소금빵','점심 전에 한 번 더 구워요','salt'],
+    ['14:00',840,'휘낭시에 · 구움과자','오후 커피와 함께 드세요','financier'],
+    ['16:30',990,'저녁 캄파뉴','퇴근길에 들고 가시도록','evening']
+  ];
+  const tt = document.getElementById('tt'), nowText = document.getElementById('nowText');
+  tt.innerHTML = times.map(t=>`<li><em aria-hidden="true"></em><span class="tp"><img src="images/bread-${t[4]}.jpg" alt="${t[2]}" loading="lazy"></span><time>${t[0]}</time><b>${t[2]}</b><span class="ds">${t[3]}</span></li>`).join('');
+  const josa = w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<=11171&&c%28?'이':'가'};
+  const markNow = ()=>{
+    const d = new Date(), m = d.getHours()*60 + d.getMinutes(), open = d.getDay()!==1 && m>=450 && m<1140;
+    // 굽는 시각부터 60분 동안만 '갓 나온 빵', 그 밖에는 다음 차례를 안내
+    const FRESH = 60;
+    const cur = open ? times.findIndex(t=>m>=t[1] && m<t[1]+FRESH) : -1;
+    const next = open ? times.findIndex(t=>t[1]>m) : -1;
+    tt.querySelectorAll('li').forEach((li,i)=>{
+      li.classList.toggle('cur',i===cur);
+      li.classList.toggle('next',cur<0 && i===next);
+      if(i===cur) li.dataset.badge='갓 나왔어요';
+      else if(cur<0 && i===next) li.dataset.badge='다음 차례';
+      else delete li.dataset.badge;
+    });
+    const closedTomorrow = d.getDay()===0 && m>=1140;
+    if(!open) nowText.innerHTML = d.getDay()===1 ? '오늘은 쉬는 날이에요 · <b>화요일 아침 7시 30분</b>에 만나요'
+      : closedTomorrow ? '오늘 영업은 끝났어요 · 월요일은 쉬고 <b>화요일 아침 7시 30분</b>에 만나요'
+      : m<450 ? '곧 문을 열어요 · <b>아침 7시 30분</b>에 첫 빵이 나와요' : '오늘 영업은 끝났어요 · <b>내일 아침 7시 30분</b>에 만나요';
+    else if(cur>=0) nowText.innerHTML = `지금 오븐에서 <b>${times[cur][2]}</b>${josa(times[cur][2])} 막 나왔어요`;
+    else if(next>=0) nowText.innerHTML = `다음 빵은 <b>${times[next][0]} ${times[next][2]}</b>예요`;
+    else nowText.innerHTML = '오늘 굽기는 끝났어요 · 남은 빵은 <b>저녁 7시</b>까지 팔아요';
+  };
+  markNow(); setInterval(markNow,60000);
+
+  // menu grid
+  const bread = [
+    ['campagne','Campagne','캄파뉴','6,800원','국산 통밀을 섞어 48시간 발효한 밀담의 대표 식사빵','#fffaf1'],
+    ['croissant','Croissant','버터 크루아상','4,200원','발효 버터를 27겹으로 접어 구웠어요','#f9dc95'],
+    ['milk','Milk Bread','우유 식빵','5,500원','물 없이 우유로만 반죽해 결이 촉촉해요','#fffaf1'],
+    ['salt','Salt Bread','소금빵','3,000원','버터를 품고 구워 바닥은 바삭, 속은 부드럽게','#e7d3b3'],
+    ['financier','Financier','휘낭시에','2,800원','태운 버터와 아몬드 가루로 구운 작은 과자','#fffaf1'],
+    ['fig','Fig Campagne','무화과 캄파뉴','7,500원','반건조 무화과를 듬뿍 넣은 주말 한정 빵','#f9dc95']
+  ];
+  document.getElementById('mg').innerHTML = bread.map((b,i)=>`<article class="mi m${i+1} rv${i%2?' d1':''}"><div class="ph"><img src="images/bread-${b[0]}.jpg" alt="${b[2]}" loading="lazy"></div><div class="cap" style="--c:${b[5]}"><span class="en">${b[1]}</span><div class="row"><b>${b[2]}</b><strong>${b[3]}</strong></div><p>${b[4]}</p></div></article>`).join('')
+    + `<p class="mnote rv d2"><b>그날 구운 빵만 팝니다</b>가격은 매장 판매가 기준이에요. 빵 종류와 굽는 양은 계절에 따라 조금씩 바뀝니다.</p>`;
+
+  // review slider
+  const rv = [
+    ['김○○','캄파뉴','캄파뉴가 정말 속이 편해요. 주말마다 한 덩이씩 사 가서 일주일 아침으로 먹어요.'],
+    ['이○○','버터 크루아상','9시 굽는 시간에 맞춰 가면 겹이 바삭하게 살아 있어요. 그 시간이 제일 맛있습니다.'],
+    ['박○○','소금빵','짜지 않고 버터 향이 은은해서 아이 간식으로 딱이에요. 나오자마자 금방 없어져요.'],
+    ['최○○','홀케이크 예약','생일 케이크를 예약했는데 픽업 시간에 맞춰 준비해 주시고, 확인 문자도 친절했어요.'],
+    ['정○○','매장 방문','창가 자리에서 커피랑 갓 나온 빵을 먹으면 동네가 다르게 보여요. 조용해서 좋아요.'],
+    ['윤○○','구움과자 단체 주문','답례용 휘낭시에 40개를 주문했는데 포장까지 깔끔해서 칭찬을 많이 들었어요.']
+  ];
+  const slides = document.getElementById('slides'), cnt = document.getElementById('cnt');
+  slides.innerHTML = rv.map((r,i)=>`<div class="rs${i?'':' on'}"><p>${r[2]}</p><span><b>${r[0]} 님</b>${r[1]}</span></div>`).join('');
+  const rs = slides.querySelectorAll('.rs'); let ri = 0, timer;
+  const go = n=>{rs[ri].classList.remove('on');ri=(n+rs.length)%rs.length;rs[ri].classList.add('on');cnt.textContent=`${String(ri+1).padStart(2,'0')} / ${String(rs.length).padStart(2,'0')}`};
+  const auto = ()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>go(ri+1),6000)};
+  document.getElementById('rprev').addEventListener('click',()=>{go(ri-1);auto()});
+  document.getElementById('rnext').addEventListener('click',()=>{go(ri+1);auto()});
+  const rbox = document.querySelector('.rbox');
+  rbox.addEventListener('mouseenter',()=>clearInterval(timer));
+  rbox.addEventListener('mouseleave',auto);
+  rbox.addEventListener('focusin',()=>clearInterval(timer));
+  auto();
+
+  // reveal
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // header, top, menu
+  const hd = document.getElementById('hd'), top = document.getElementById('toTop');
+  const onScroll = ()=>{const y=scrollY;hd.classList.toggle('on',y>innerHeight*.6||document.getElementById('nav').classList.contains('open'));top.classList.toggle('on',y>480)};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  top.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+  const mb = document.getElementById('menu'), nav = document.getElementById('nav');
+  mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.classList.toggle('x',o);mb.setAttribute('aria-expanded',o);onScroll()});
+  nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.classList.remove('x');mb.setAttribute('aria-expanded','false');onScroll()}});
+
+  // order form (no server)
+  const d = new Date(); d.setDate(d.getDate()+2);
+  const pad = n=>String(n).padStart(2,'0');
+  document.getElementById('f-date').min = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const fm = document.getElementById('fm'), done = document.getElementById('done');
+  fm.addEventListener('submit',e=>{e.preventDefault();done.style.display='block';fm.querySelector('button').disabled=true});
+}
+</script>
+</body>
+</html>
